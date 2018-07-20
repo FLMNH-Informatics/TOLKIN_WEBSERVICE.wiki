@@ -1,5 +1,5 @@
 
- 
+<pre class="brush: java"> 
 /**
  * AbstractWorkflowServiceMessageReceiverInOut.java
  *
@@ -37,7 +37,7 @@ public class AbstractWorkflowServiceMessageReceiverInOut extends
 
 			java.lang.String methodName;
 			if ((op.getName() != null)
-					&& ((methodName = org.apache.axis2.util.JavaUtils
+					&amp;&amp; ((methodName = org.apache.axis2.util.JavaUtils
 							.xmlNameToJava(op.getName().getLocalPart())) != null)) {
 				if ("resubmitWorkflow".equals(methodName)) {
 					org.apache.axiom.om.OMElement resubmitWorkflowResponse23 = null;
@@ -281,4 +281,4 @@ public class AbstractWorkflowServiceMessageReceiverInOut extends
 
 }// end of class
 
-
+</pre>

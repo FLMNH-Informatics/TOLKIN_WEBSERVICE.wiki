@@ -1,97 +1,97 @@
 
-<?xml version="1.0" encoding="UTF-8"?>
-<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:faults="http://tolkin.org/awf/faults" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://tolkin.org/awf/faults">
-    <xsd:element name="AuthorizationFault" type="faults:AuthorizationFault"/>
-    <xsd:element name="InternalServerFault" type="faults:InternalServerFault"/>
-    <xsd:element name="InvalidArgumentFault" type="faults:InvalidArgumentFault"/>
-    <xsd:element name="ParseFault" type="faults:ParseFault"/>
-    <xsd:element name="WorkflowValidationFault" type="faults:WorkflowValidationFault"/>
-    <xsd:element name="DataSizeLimitFault" type="faults:DataSizeLimitFault"/>
-    <xsd:element name="ItemNotFoundFault" type="faults:ItemNotFoundFault"/>
-    <xsd:element name="InvalidStatusFault" type="faults:InvalidStatusFault"/>
-    <xsd:complexType name="Argument">
-        <xsd:sequence>
-            <xsd:element name="name" type="string"/>
-            <xsd:element name="value" type="string"/>
-        </xsd:sequence>
-    </xsd:complexType>
-    <xsd:complexType name="ArrayOfArgument">
-        <xsd:sequence>
-            <xsd:element maxOccurs="unbounded" minOccurs="0" name="argument" type="faults:Argument"/>
-        </xsd:sequence>
-    </xsd:complexType>
-    <xsd:complexType name="AuthorizationFault">
-        <xsd:complexContent>
-            <xsd:extension base="faults:TolkinFault">
-                <xsd:sequence>
-                    <xsd:element name="token" type="string"/>
-                </xsd:sequence>
-            </xsd:extension>
-        </xsd:complexContent>
-    </xsd:complexType>
-    <xsd:complexType name="InternalServerFault">
-        <xsd:complexContent>
-            <xsd:extension base="faults:TolkinFault">
-                <xsd:sequence/>
-            </xsd:extension>
-        </xsd:complexContent>
-    </xsd:complexType>
-    <xsd:complexType name="InvalidArgumentFault">
-        <xsd:complexContent>
-            <xsd:extension base="faults:TolkinFault">
-                <xsd:sequence>
-                    <xsd:element name="arguments" type="faults:ArrayOfArgument"/>
-                </xsd:sequence>
-            </xsd:extension>
-        </xsd:complexContent>
-    </xsd:complexType>
-    <xsd:complexType name="ParseFault">
-        <xsd:complexContent>
-            <xsd:extension base="faults:TolkinFault">
-                <xsd:sequence/>
-            </xsd:extension>
-        </xsd:complexContent>
-    </xsd:complexType>
-    <xsd:complexType name="WorkflowValidationFault">
-        <xsd:complexContent>
-            <xsd:extension base="faults:TolkinFault">
-                <xsd:sequence/>
-            </xsd:extension>
-        </xsd:complexContent>
-    </xsd:complexType>
-    <xsd:complexType name="DataSizeLimitFault">
-        <xsd:complexContent>
-            <xsd:extension base="faults:TolkinFault">
-                <xsd:sequence>
-                    <xsd:element name="sizeLimit" type="int"/>
-                </xsd:sequence>
-            </xsd:extension>
-        </xsd:complexContent>
-    </xsd:complexType>
-    <xsd:complexType name="ItemNotFoundFault">
-        <xsd:complexContent>
-            <xsd:extension base="faults:TolkinFault">
-                <xsd:sequence>
-                    <xsd:element name="arguments" type="faults:ArrayOfArgument"/>
-                </xsd:sequence>
-            </xsd:extension>
-        </xsd:complexContent>
-    </xsd:complexType>
-    <xsd:complexType name="InvalidStatusFault">
-        <xsd:complexContent>
-            <xsd:extension base="faults:TolkinFault">
-                <xsd:sequence>
-                    <xsd:element name="status" type="string"/>
-                </xsd:sequence>
-            </xsd:extension>
-        </xsd:complexContent>
-    </xsd:complexType>
-    <xsd:complexType name="TolkinFault">
-        <xsd:sequence>
-            <xsd:element name="errorCode" type="string"/>
-            <xsd:element name="errorMessage" type="string"/>
-            <xsd:element name="timestamp" type="dateTime"/>
-        </xsd:sequence>
-    </xsd:complexType>
-</xsd:schema>
-
+<pre class="brush: xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:faults="http://tolkin.org/awf/faults" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://tolkin.org/awf/faults"&gt;
+    &lt;xsd:element name="AuthorizationFault" type="faults:AuthorizationFault"/&gt;
+    &lt;xsd:element name="InternalServerFault" type="faults:InternalServerFault"/&gt;
+    &lt;xsd:element name="InvalidArgumentFault" type="faults:InvalidArgumentFault"/&gt;
+    &lt;xsd:element name="ParseFault" type="faults:ParseFault"/&gt;
+    &lt;xsd:element name="WorkflowValidationFault" type="faults:WorkflowValidationFault"/&gt;
+    &lt;xsd:element name="DataSizeLimitFault" type="faults:DataSizeLimitFault"/&gt;
+    &lt;xsd:element name="ItemNotFoundFault" type="faults:ItemNotFoundFault"/&gt;
+    &lt;xsd:element name="InvalidStatusFault" type="faults:InvalidStatusFault"/&gt;
+    &lt;xsd:complexType name="Argument"&gt;
+        &lt;xsd:sequence&gt;
+            &lt;xsd:element name="name" type="string"/&gt;
+            &lt;xsd:element name="value" type="string"/&gt;
+        &lt;/xsd:sequence&gt;
+    &lt;/xsd:complexType&gt;
+    &lt;xsd:complexType name="ArrayOfArgument"&gt;
+        &lt;xsd:sequence&gt;
+            &lt;xsd:element maxOccurs="unbounded" minOccurs="0" name="argument" type="faults:Argument"/&gt;
+        &lt;/xsd:sequence&gt;
+    &lt;/xsd:complexType&gt;
+    &lt;xsd:complexType name="AuthorizationFault"&gt;
+        &lt;xsd:complexContent&gt;
+            &lt;xsd:extension base="faults:TolkinFault"&gt;
+                &lt;xsd:sequence&gt;
+                    &lt;xsd:element name="token" type="string"/&gt;
+                &lt;/xsd:sequence&gt;
+            &lt;/xsd:extension&gt;
+        &lt;/xsd:complexContent&gt;
+    &lt;/xsd:complexType&gt;
+    &lt;xsd:complexType name="InternalServerFault"&gt;
+        &lt;xsd:complexContent&gt;
+            &lt;xsd:extension base="faults:TolkinFault"&gt;
+                &lt;xsd:sequence/&gt;
+            &lt;/xsd:extension&gt;
+        &lt;/xsd:complexContent&gt;
+    &lt;/xsd:complexType&gt;
+    &lt;xsd:complexType name="InvalidArgumentFault"&gt;
+        &lt;xsd:complexContent&gt;
+            &lt;xsd:extension base="faults:TolkinFault"&gt;
+                &lt;xsd:sequence&gt;
+                    &lt;xsd:element name="arguments" type="faults:ArrayOfArgument"/&gt;
+                &lt;/xsd:sequence&gt;
+            &lt;/xsd:extension&gt;
+        &lt;/xsd:complexContent&gt;
+    &lt;/xsd:complexType&gt;
+    &lt;xsd:complexType name="ParseFault"&gt;
+        &lt;xsd:complexContent&gt;
+            &lt;xsd:extension base="faults:TolkinFault"&gt;
+                &lt;xsd:sequence/&gt;
+            &lt;/xsd:extension&gt;
+        &lt;/xsd:complexContent&gt;
+    &lt;/xsd:complexType&gt;
+    &lt;xsd:complexType name="WorkflowValidationFault"&gt;
+        &lt;xsd:complexContent&gt;
+            &lt;xsd:extension base="faults:TolkinFault"&gt;
+                &lt;xsd:sequence/&gt;
+            &lt;/xsd:extension&gt;
+        &lt;/xsd:complexContent&gt;
+    &lt;/xsd:complexType&gt;
+    &lt;xsd:complexType name="DataSizeLimitFault"&gt;
+        &lt;xsd:complexContent&gt;
+            &lt;xsd:extension base="faults:TolkinFault"&gt;
+                &lt;xsd:sequence&gt;
+                    &lt;xsd:element name="sizeLimit" type="int"/&gt;
+                &lt;/xsd:sequence&gt;
+            &lt;/xsd:extension&gt;
+        &lt;/xsd:complexContent&gt;
+    &lt;/xsd:complexType&gt;
+    &lt;xsd:complexType name="ItemNotFoundFault"&gt;
+        &lt;xsd:complexContent&gt;
+            &lt;xsd:extension base="faults:TolkinFault"&gt;
+                &lt;xsd:sequence&gt;
+                    &lt;xsd:element name="arguments" type="faults:ArrayOfArgument"/&gt;
+                &lt;/xsd:sequence&gt;
+            &lt;/xsd:extension&gt;
+        &lt;/xsd:complexContent&gt;
+    &lt;/xsd:complexType&gt;
+    &lt;xsd:complexType name="InvalidStatusFault"&gt;
+        &lt;xsd:complexContent&gt;
+            &lt;xsd:extension base="faults:TolkinFault"&gt;
+                &lt;xsd:sequence&gt;
+                    &lt;xsd:element name="status" type="string"/&gt;
+                &lt;/xsd:sequence&gt;
+            &lt;/xsd:extension&gt;
+        &lt;/xsd:complexContent&gt;
+    &lt;/xsd:complexType&gt;
+    &lt;xsd:complexType name="TolkinFault"&gt;
+        &lt;xsd:sequence&gt;
+            &lt;xsd:element name="errorCode" type="string"/&gt;
+            &lt;xsd:element name="errorMessage" type="string"/&gt;
+            &lt;xsd:element name="timestamp" type="dateTime"/&gt;
+        &lt;/xsd:sequence&gt;
+    &lt;/xsd:complexType&gt;
+&lt;/xsd:schema&gt;
+</pre>

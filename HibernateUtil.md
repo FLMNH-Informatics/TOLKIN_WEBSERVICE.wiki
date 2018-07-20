@@ -1,5 +1,5 @@
 
-package edu.ufl.flmnh.db;
+<pre class="brush: java">package edu.ufl.flmnh.db;
 
 import org.apache.log4j.Logger;
 import org.hibernate.SessionFactory;
@@ -24,4 +24,4 @@ public class HibernateUtil {
 		return sessionFactory;
 	}
 }
-
+</pre>

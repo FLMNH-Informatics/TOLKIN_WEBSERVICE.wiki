@@ -1,5 +1,5 @@
 
-package edu.ufl.flmnh.db;
+<pre class="brush: java">package edu.ufl.flmnh.db;
 
 import java.io.Serializable;
 import java.lang.reflect.Method;
@@ -18,8 +18,8 @@ public class GenericEnumUserType implements UserType, ParameterizedType {
     private static final String DEFAULT_IDENTIFIER_METHOD_NAME = "name";
     private static final String DEFAULT_VALUE_OF_METHOD_NAME = "valueOf";
 
-    private Class<? extends Enum> enumClass;
-    private Class<?> identifierType;
+    private Class&lt;? extends Enum&gt; enumClass;
+    private Class&lt;?&gt; identifierType;
     private Method identifierMethod;
     private Method valueOfMethod;
     private NullableType type;
@@ -125,4 +125,4 @@ public class GenericEnumUserType implements UserType, ParameterizedType {
         return original;
     }
 }
-
+</pre>

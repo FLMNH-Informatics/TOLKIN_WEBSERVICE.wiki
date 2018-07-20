@@ -1,5 +1,5 @@
 
- 
+<pre class="brush: java"> 
 /**
  * ItemNotFoundFault.java
  *
@@ -34,4 +34,4 @@ public class ItemNotFoundFault extends java.lang.Exception{
     }
 }
 
-
+</pre>

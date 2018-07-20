@@ -1,5 +1,5 @@
 
-package edu.ufl.flmnh.db;
+<pre class="brush: java">package edu.ufl.flmnh.db;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -32,7 +32,7 @@ public class WebServiceSession implements Serializable {
 	@Column(name = "starting_time" , nullable = false)
 	private Date startingTime;
 
-	//Getters&Setters
+	//Getters&amp;Setters
 	public UUID getToken() { return token; }
 	public void setToken(UUID token) { this.token = token; }
 
@@ -43,4 +43,4 @@ public class WebServiceSession implements Serializable {
 	public void setStartingTime(Date time) { this.startingTime = time; }
 
 }
-
+</pre>

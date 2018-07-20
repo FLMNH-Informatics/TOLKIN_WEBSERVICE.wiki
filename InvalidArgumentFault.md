@@ -1,5 +1,5 @@
 
- 
+<pre class="brush: java"> 
 /**
  * InvalidArgumentFault.java
  *
@@ -34,4 +34,4 @@ public class InvalidArgumentFault extends java.lang.Exception{
     }
 }
 
-
+</pre>

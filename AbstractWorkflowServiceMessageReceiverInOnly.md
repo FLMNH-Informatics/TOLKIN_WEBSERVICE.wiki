@@ -1,5 +1,5 @@
 
-/**
+<pre class="brush: java">/**
  * AbstractWorkflowServiceMessageReceiverInOnly.java
  *
  * This file was auto-generated from WSDL
@@ -30,7 +30,7 @@
         }
 
         java.lang.String methodName;
-        if((op.getName() != null) && ((methodName = org.apache.axis2.util.JavaUtils.xmlNameToJava(op.getName().getLocalPart())) != null)){
+        if((op.getName() != null) &amp;&amp; ((methodName = org.apache.axis2.util.JavaUtils.xmlNameToJava(op.getName().getLocalPart())) != null)){
 
 
             if("logout".equals(methodName)){
@@ -120,4 +120,4 @@
 
 
         }//end of class
-
+</pre>

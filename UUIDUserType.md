@@ -1,5 +1,5 @@
 
-package edu.ufl.flmnh.db;
+<pre class="brush: java">package edu.ufl.flmnh.db;
 
 import java.io.Serializable;
 import java.sql.PreparedStatement;
@@ -176,4 +176,4 @@ public class UUIDUserType implements UserType {
 		return new int[] { Types.CHAR };
 	}
 }
-
+</pre>

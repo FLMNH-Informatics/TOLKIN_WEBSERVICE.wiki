@@ -1,5 +1,5 @@
 
-package edu.ufl.flmnh;
+<pre class="brush: java">package edu.ufl.flmnh;
 
 import edu.ufl.flmnh.WorkflowBuilder.AbstractActor;
 
@@ -19,29 +19,29 @@ final class MuscleShellBuilder extends ShellBuilder {
 	 * The following is based on Muscle 3.6 Manual, which can be downloaded 
 	 * from http://www.drive5.com/muscle/muscle.pdf.
 	 * 
-	 * <program name="muscle">
-	 *     <input name="fastaInput" optional="false">
-	 *         <comment>Muscle only accepts FASTA format input</comment>
-	 *         <accept-type name="fasta"/>
-	 *     </input>
+	 * &lt;program name="muscle"&gt;
+	 *     &lt;input name="fastaInput" optional="false"&gt;
+	 *         &lt;comment&gt;Muscle only accepts FASTA format input&lt;/comment&gt;
+	 *         &lt;accept-type name="fasta"/&gt;
+	 *     &lt;/input&gt;
 	 *     
-	 *     <parameter name="maxIterations" optional="true" default="16" xsi:type="sp:IntegerParameter">
-	 *         <comment>Maximum number of iterations</comment>
-	 *     </parameter>
+	 *     &lt;parameter name="maxIterations" optional="true" default="16" xsi:type="sp:IntegerParameter"&gt;
+	 *         &lt;comment&gt;Maximum number of iterations&lt;/comment&gt;
+	 *     &lt;/parameter&gt;
 	 *     
-	 *     <parameter name="findDiagonals" optional="true" default="false" xsi:type="sp:BooleanParameter">
-	 *         <comment>Enable optimization by finding common words (6-mers in a compressed amino acid 
-	 *         		alphabet) between the two sequences as seeds for diagonals</comment>
-	 *     </parameter>
+	 *     &lt;parameter name="findDiagonals" optional="true" default="false" xsi:type="sp:BooleanParameter"&gt;
+	 *         &lt;comment&gt;Enable optimization by finding common words (6-mers in a compressed amino acid 
+	 *         		alphabet) between the two sequences as seeds for diagonals&lt;/comment&gt;
+	 *     &lt;/parameter&gt;
 	 *     
-	 *     <output name="alignOutput" type="fasta">
-	 *     	   <alternative-type name="clw"/>
-	 *     	   <alternative-type name="html"/>
-	 *         <alternative-type name="phylip-sequential"/>
-	 *         <alternative-type name="phylip-interleaved"/>
-	 *         <alternative-type name="msf"/>
-	 *     </output>
-	 * </program>
+	 *     &lt;output name="alignOutput" type="fasta"&gt;
+	 *     	   &lt;alternative-type name="clw"/&gt;
+	 *     	   &lt;alternative-type name="html"/&gt;
+	 *         &lt;alternative-type name="phylip-sequential"/&gt;
+	 *         &lt;alternative-type name="phylip-interleaved"/&gt;
+	 *         &lt;alternative-type name="msf"/&gt;
+	 *     &lt;/output&gt;
+	 * &lt;/program&gt;
 	 * 
 	 */
 	public String doBuild(AbstractActor aa) {
@@ -113,7 +113,7 @@ final class MuscleShellBuilder extends ShellBuilder {
 			return null;
 
 		builder.append(ALIGN_OUTPUT_FILE_NAME);
-		builder.append(" >std.out 2>&1; ");
+		builder.append(" &gt;std.out 2&gt;&amp;1; ");
 		builder.append("tar czf ");
 		builder.append(aa.name);
 		builder.append(".tar.gz ");
@@ -125,4 +125,4 @@ final class MuscleShellBuilder extends ShellBuilder {
 	}
 
 }
-
+</pre>

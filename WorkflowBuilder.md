@@ -1,5 +1,5 @@
 
-package edu.ufl.flmnh;
+<pre class="brush: java">package edu.ufl.flmnh;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -34,7 +34,7 @@ import edu.ufl.flmnh.db.Actor.ActorStatus;
  */
 class WorkflowBuilder {
 	/* Shell command builders for installed programs. */
-	private static Map<String , ShellBuilder> shellBuilders;
+	private static Map&lt;String , ShellBuilder&gt; shellBuilders;
 
 	private static DocType momlDocType = new DocType(
 			"entity" , 
@@ -81,7 +81,7 @@ class WorkflowBuilder {
 	private String keplerWfFile;
 
 	/* All actors in this abstract workflow. */
-	private Map<String , AbstractActor> actors = new HashMap<String , AbstractActor>();
+	private Map&lt;String , AbstractActor&gt; actors = new HashMap&lt;String , AbstractActor&gt;();
 
 	public WorkflowBuilder() { }
 
@@ -130,7 +130,7 @@ class WorkflowBuilder {
 			 * Prepare Kepler actors, relations, and links for each  
 			 * abstract actor and add them into the Kepler workflow. 
 			 */
-			for(Iterator<AbstractActor> iter = actors.values().
+			for(Iterator&lt;AbstractActor&gt; iter = actors.values().
 				iterator() ; iter.hasNext() ; )
 				iter.next().prepareKeplerElements(wfId);
 
@@ -138,7 +138,7 @@ class WorkflowBuilder {
 			_connectActors();
 
 			/* Save all actors into the workflow status information database. */
-			for(Iterator<AbstractActor> iter = actors.values().
+			for(Iterator&lt;AbstractActor&gt; iter = actors.values().
 				iterator() ; iter.hasNext() ; ) {
 				AbstractActor aa = iter.next();
 				Actor actor = new Actor();
@@ -197,10 +197,10 @@ class WorkflowBuilder {
 			return _addSDFDirector();
 
 		// Actor with more than one input/output makes the abstract workflow nonlinear.
-		Iterator<AbstractActor> iter = actors.values().iterator();
+		Iterator&lt;AbstractActor&gt; iter = actors.values().iterator();
 		while(iter.hasNext()) {
 			AbstractActor aa = iter.next();
-			if( aa.inputLinks.size() > 1 || aa.outputLinks.size() > 1)
+			if( aa.inputLinks.size() &gt; 1 || aa.outputLinks.size() &gt; 1)
 				return _addPNDirector();
 		}
 
@@ -293,9 +293,9 @@ class WorkflowBuilder {
 	 * Create a relation according to current relation cardinal number 
 	 * and the given width parameter. A relation looks like the following:
 	 * 
-	 * <relation name="relation1" class="ptolemy.actor.TypedIORelation">
-	 *     <property name="width" class="ptolemy.data.expr.Parameter" value="1"></property>
-	 * </relation>
+	 * &lt;relation name="relation1" class="ptolemy.actor.TypedIORelation"&gt;
+	 *     &lt;property name="width" class="ptolemy.data.expr.Parameter" value="1"&gt;&lt;/property&gt;
+	 * &lt;/relation&gt;
 	 */
 	private Element createRelation(int width) {
 		Element relationElement = new Element("relation");
@@ -317,20 +317,20 @@ class WorkflowBuilder {
 	 * This actor has one integer input port and one boolean output port. This actor
 	 * looks like the following:
 	 * 
-	 * <entity name="Expression1" class="ptolemy.actor.lib.Expression">
-	 *     <property name="expression" class="ptolemy.kernel.util.StringAttribute" 
-	 *     		value="exitCode==0"/>
-	 *     <port name="output" class="ptolemy.actor.TypedIOPort">
-	 *         <property name="output"/>
-	 *         <property name="_type" class="ptolemy.actor.TypeAttribute" value="boolean">
-	 *         </property>
-	 *     </port>
-	 *     <port name="exitCode" class="ptolemy.actor.TypedIOPort">
-	 *         <property name="input"/>
-	 *         <property name="_type" class="ptolemy.actor.TypeAttribute" value="int">
-	 *         </property>
-	 *     </port>
-	 * </entity>
+	 * &lt;entity name="Expression1" class="ptolemy.actor.lib.Expression"&gt;
+	 *     &lt;property name="expression" class="ptolemy.kernel.util.StringAttribute" 
+	 *     		value="exitCode==0"/&gt;
+	 *     &lt;port name="output" class="ptolemy.actor.TypedIOPort"&gt;
+	 *         &lt;property name="output"/&gt;
+	 *         &lt;property name="_type" class="ptolemy.actor.TypeAttribute" value="boolean"&gt;
+	 *         &lt;/property&gt;
+	 *     &lt;/port&gt;
+	 *     &lt;port name="exitCode" class="ptolemy.actor.TypedIOPort"&gt;
+	 *         &lt;property name="input"/&gt;
+	 *         &lt;property name="_type" class="ptolemy.actor.TypeAttribute" value="int"&gt;
+	 *         &lt;/property&gt;
+	 *     &lt;/port&gt;
+	 * &lt;/entity&gt;
 	 */
 	private Element createDefaultExpressionActor() {
 		Element expressionElement = new Element("entity");
@@ -382,11 +382,11 @@ class WorkflowBuilder {
 	/*
 	 * Create a Boolean Switch actor. This actor looks like the following:
 	 * 
-	 * <entity name="Boolean Switch1" class="ptolemy.actor.lib.BooleanSwitch">
-	 *     <port name="control" class="ptolemy.actor.TypedIOPort">
-	 *         <property name="input"/>
-	 *     </port>
-	 * </entity>
+	 * &lt;entity name="Boolean Switch1" class="ptolemy.actor.lib.BooleanSwitch"&gt;
+	 *     &lt;port name="control" class="ptolemy.actor.TypedIOPort"&gt;
+	 *         &lt;property name="input"/&gt;
+	 *     &lt;/port&gt;
+	 * &lt;/entity&gt;
 	 */
 	private Element createBooleanSwitchActor() {
 		Element booleanSwitchElement = new Element("entity");
@@ -410,34 +410,34 @@ class WorkflowBuilder {
 	 * input/output ports. This actor, without additional input/output ports, looks 
 	 * like the following.
 	 * 
-	 * <entity name="External Execution1" class="ptolemy.actor.lib.Exec">
-	 *     <property name="firingCountLimit" class="ptolemy.data.expr.Parameter" value="1"/>
-	 *     <property name="command" class="ptolemy.actor.parameters.PortParameter" 
-	 *     		value="echo &quot;Hello World&quot;"/>
-	 *     <property name="directory" class="ptolemy.data.expr.FileParameter" value="$CWD"/>
-	 *     <property name="environment" class="ptolemy.data.expr.Parameter" 
-	 *     		value="{{name = &quot;&quot;, value = &quot;&quot;}}"/>
-	 *     <property name="prependPlatformDependentShellCommand" class="ptolemy.data.expr.Parameter" 
-	 *     		value="false"/>
-	 *     <property name="throwExceptionOnNonZeroReturn" class="ptolemy.data.expr.Parameter" 
-	 *     		value="true"/>
-	 *     <property name="waitForProcess" class="ptolemy.data.expr.Parameter" value="true"/>
-	 *     <port name="output" class="ptolemy.actor.TypedIOPort">
-	 *         <property name="output"/>
-	 *     </port>
-	 *     <port name="command" class="ptolemy.actor.parameters.ParameterPort">
-	 *         <property name="input"/>
-	 *     </port>
-	 *     <port name="error" class="ptolemy.actor.TypedIOPort">
-	 *         <property name="output"/>
-	 *     </port>
-	 *     <port name="input" class="ptolemy.actor.TypedIOPort">
-	 *         <property name="input"/>
-	 *     </port>
-	 *     <port name="exitCode" class="ptolemy.actor.TypedIOPort">
-	 *         <property name="output"/>
-	 *     </port>
-	 * </entity>
+	 * &lt;entity name="External Execution1" class="ptolemy.actor.lib.Exec"&gt;
+	 *     &lt;property name="firingCountLimit" class="ptolemy.data.expr.Parameter" value="1"/&gt;
+	 *     &lt;property name="command" class="ptolemy.actor.parameters.PortParameter" 
+	 *     		value="echo &amp;quot;Hello World&amp;quot;"/&gt;
+	 *     &lt;property name="directory" class="ptolemy.data.expr.FileParameter" value="$CWD"/&gt;
+	 *     &lt;property name="environment" class="ptolemy.data.expr.Parameter" 
+	 *     		value="{{name = &amp;quot;&amp;quot;, value = &amp;quot;&amp;quot;}}"/&gt;
+	 *     &lt;property name="prependPlatformDependentShellCommand" class="ptolemy.data.expr.Parameter" 
+	 *     		value="false"/&gt;
+	 *     &lt;property name="throwExceptionOnNonZeroReturn" class="ptolemy.data.expr.Parameter" 
+	 *     		value="true"/&gt;
+	 *     &lt;property name="waitForProcess" class="ptolemy.data.expr.Parameter" value="true"/&gt;
+	 *     &lt;port name="output" class="ptolemy.actor.TypedIOPort"&gt;
+	 *         &lt;property name="output"/&gt;
+	 *     &lt;/port&gt;
+	 *     &lt;port name="command" class="ptolemy.actor.parameters.ParameterPort"&gt;
+	 *         &lt;property name="input"/&gt;
+	 *     &lt;/port&gt;
+	 *     &lt;port name="error" class="ptolemy.actor.TypedIOPort"&gt;
+	 *         &lt;property name="output"/&gt;
+	 *     &lt;/port&gt;
+	 *     &lt;port name="input" class="ptolemy.actor.TypedIOPort"&gt;
+	 *         &lt;property name="input"/&gt;
+	 *     &lt;/port&gt;
+	 *     &lt;port name="exitCode" class="ptolemy.actor.TypedIOPort"&gt;
+	 *         &lt;property name="output"/&gt;
+	 *     &lt;/port&gt;
+	 * &lt;/entity&gt;
 	 */
 	private Element createExternalExecutionActor(String cmd) {
 		Element externalExecutionElement = new Element("entity");
@@ -542,7 +542,7 @@ class WorkflowBuilder {
 
 	/*
 	 * Create a Kepler link. This link looks like the following:
-	 * <link port="actor.port" relation="relation"/>
+	 * &lt;link port="actor.port" relation="relation"/&gt;
 	 */
 	private Element createLink(String actor , String port , String relation) {
 		Element linkElement = new Element("link");
@@ -567,8 +567,8 @@ class WorkflowBuilder {
 		@SuppressWarnings("unchecked")
 		List links = aw.getChildren("link" , WorkflowManager.awdNamespace);
 		/* Map from relation name to input/output link. */
-		Map<String , Element> inputs = new HashMap<String , Element>();
-		Map<String , Element> outputs = new HashMap<String , Element>();
+		Map&lt;String , Element&gt; inputs = new HashMap&lt;String , Element&gt;();
+		Map&lt;String , Element&gt; outputs = new HashMap&lt;String , Element&gt;();
 		for(Object o : links ) {
 			Element link = (Element)o;
 			String type = link.getAttributeValue("type");
@@ -578,14 +578,14 @@ class WorkflowBuilder {
 				outputs.put(link.getAttributeValue("relation") , link);
 		}
 
-		for(Entry<String , Element> entry : inputs.entrySet()) {
+		for(Entry&lt;String , Element&gt; entry : inputs.entrySet()) {
 			Element inLink = entry.getValue();
 			actors.get(inLink.getAttributeValue("actor")).inputLinks.
 				put(inLink.getAttributeValue("port") , 
 						outputs.get(entry.getKey()));
 		}
 
-		for(Entry<String , Element> entry : outputs.entrySet()) {
+		for(Entry&lt;String , Element&gt; entry : outputs.entrySet()) {
 			Element outLink = entry.getValue();
 			actors.get(outLink.getAttributeValue("actor")).outputLinks.
 				put(outLink.getAttributeValue("port"), 
@@ -599,14 +599,14 @@ class WorkflowBuilder {
 	private void _connectActors() {
 		Element root = keplerWf.getRootElement();
 
-		Iterator<AbstractActor> iter = actors.values().iterator();
+		Iterator&lt;AbstractActor&gt; iter = actors.values().iterator();
 		while(iter.hasNext()) {
 			AbstractActor aa = iter.next();
 
 			/* Connect each actor with its input actor(s) by Kepler Boolean 
 			 * Switch actor(s). This is enough for connecting all actors.
 			 */
-			Iterator<Element> ii = aa.inputLinks.values().iterator();
+			Iterator&lt;Element&gt; ii = aa.inputLinks.values().iterator();
 			while(ii.hasNext()) {
 				String oaName = ii.next().getAttributeValue("actor");
 				AbstractActor oaa = actors.get(oaName);
@@ -708,12 +708,12 @@ class WorkflowBuilder {
 		/* Actors which produce input for me. This map maps the connected port name 
 		 * to the actor which produces the input. 
 		 */
-		public Map<String , Element> inputLinks = new HashMap<String , Element>();
+		public Map&lt;String , Element&gt; inputLinks = new HashMap&lt;String , Element&gt;();
 
 		/* Actors which accept output from me. The map maps the connected port name
 		 * to the actor which accepts the output. 
 		 */
-		public Map<String , Element> outputLinks = new HashMap<String , Element>();
+		public Map&lt;String , Element&gt; outputLinks = new HashMap&lt;String , Element&gt;();
 
 		/* 
 		 * Types of the inputs and outputs. If an input is not specified, either this 
@@ -721,13 +721,13 @@ class WorkflowBuilder {
 		 * is not specified, it just uses default type (because outputs are always 
 		 * generated, but they may have different types).
 		 */
-		public Map<String , String> inputTypes = new HashMap<String , String>();
-		public Map<String , String> outputTypes = new HashMap<String , String>();
+		public Map&lt;String , String&gt; inputTypes = new HashMap&lt;String , String&gt;();
+		public Map&lt;String , String&gt; outputTypes = new HashMap&lt;String , String&gt;();
 
 		/* Values of parameters. If a parameter is not specified, it must be optional
 		 * and can be ignored. 
 		 */
-		public Map<String , String> parameterValues = new HashMap<String , String>();
+		public Map&lt;String , String&gt; parameterValues = new HashMap&lt;String , String&gt;();
 
 		/* The shell command run on the HPC when the actor is fired. */
 		public String shellCommand;
@@ -816,7 +816,7 @@ class WorkflowBuilder {
 	 * the future, or use a XML configuration file.
 	 */
 	private static void _initializeShellBuilders() {
-		shellBuilders = new HashMap<String , ShellBuilder>();
+		shellBuilders = new HashMap&lt;String , ShellBuilder&gt;();
 		shellBuilders.put("muscle", new MuscleShellBuilder());
 		shellBuilders.put("kalign2", new Kalign2ShellBuilder());
 		shellBuilders.put("mafft", new MafftShellBuilder());
@@ -827,4 +827,4 @@ class WorkflowBuilder {
 		shellBuilders.put("paloverde", new PaloverdeShellBuilder());
 	}
 }
-
+</pre>

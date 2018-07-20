@@ -1,5 +1,5 @@
 
- 
+<pre class="brush: java"> 
 /**
  * AuthorizationFault.java
  *
@@ -34,4 +34,4 @@ public class AuthorizationFault extends java.lang.Exception{
     }
 }
 
-
+</pre>

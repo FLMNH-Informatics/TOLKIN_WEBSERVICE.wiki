@@ -1,90 +1,90 @@
 
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- This file was auto-generated from WSDL -->
-<!-- by the Apache Axis2 version: 1.4.1  Built on : Aug 13, 2008 (05:03:35 LKT) -->
-<serviceGroup>
-    <service name="AbstractWorkflowService">
-        <messageReceivers>
-            <messageReceiver mep="http://www.w3.org/ns/wsdl/in-only" class="org.tolkin.awf.AbstractWorkflowServiceMessageReceiverInOnly"/>
-            <messageReceiver mep="http://www.w3.org/ns/wsdl/in-out" class="org.tolkin.awf.AbstractWorkflowServiceMessageReceiverInOut"/>
-        </messageReceivers>
-        <parameter name="ServiceClass">org.tolkin.awf.AbstractWorkflowServiceSkeleton</parameter>
-        <parameter name="useOriginalwsdl">true</parameter>
-        <parameter name="modifyUserWSDLPortAddress">true</parameter>
-        <operation name="resubmitWorkflow" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf">
-            <actionMapping>\"\"</actionMapping>
-            <outputActionMapping>http://tolkin.org/awf/AbstractWorkflowServicePort/resubmitWorkflowResponse</outputActionMapping>
-            <faultActionMapping faultName="InternalServerFault">http://tolkin.org/awf/AbstractWorkflowServicePort/resubmitWorkflow/Fault/InternalServerFault</faultActionMapping>
-            <faultActionMapping faultName="DataSizeLimitFault">http://tolkin.org/awf/AbstractWorkflowServicePort/resubmitWorkflow/Fault/DataSizeLimitFault</faultActionMapping>
-            <faultActionMapping faultName="AuthorizationFault">http://tolkin.org/awf/AbstractWorkflowServicePort/resubmitWorkflow/Fault/AuthorizationFault</faultActionMapping>
-            <faultActionMapping faultName="InvalidArgumentFault">http://tolkin.org/awf/AbstractWorkflowServicePort/resubmitWorkflow/Fault/InvalidArgumentFault</faultActionMapping>
-        </operation>
-        <operation name="logout" mep="http://www.w3.org/ns/wsdl/in-only" namespace="http://tolkin.org/awf">
-            <actionMapping>\"\"</actionMapping>
-        </operation>
-        <operation name="getAllWorkflows" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf">
-            <actionMapping>\"\"</actionMapping>
-            <outputActionMapping>http://tolkin.org/awf/AbstractWorkflowServicePort/getAllWorkflowsResponse</outputActionMapping>
-            <faultActionMapping faultName="InternalServerFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getAllWorkflows/Fault/InternalServerFault</faultActionMapping>
-            <faultActionMapping faultName="AuthorizationFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getAllWorkflows/Fault/AuthorizationFault</faultActionMapping>
-            <faultActionMapping faultName="InvalidArgumentFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getAllWorkflows/Fault/InvalidArgumentFault</faultActionMapping>
-        </operation>
-        <operation name="getActorResult" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf">
-            <actionMapping>\"\"</actionMapping>
-            <outputActionMapping>http://tolkin.org/awf/AbstractWorkflowServicePort/getActorResultResponse</outputActionMapping>
-            <faultActionMapping faultName="InternalServerFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getActorResult/Fault/InternalServerFault</faultActionMapping>
-            <faultActionMapping faultName="ItemNotFoundFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getActorResult/Fault/ItemNotFoundFault</faultActionMapping>
-            <faultActionMapping faultName="AuthorizationFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getActorResult/Fault/AuthorizationFault</faultActionMapping>
-            <faultActionMapping faultName="InvalidStatusFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getActorResult/Fault/InvalidStatusFault</faultActionMapping>
-            <faultActionMapping faultName="InvalidArgumentFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getActorResult/Fault/InvalidArgumentFault</faultActionMapping>
-        </operation>
-        <operation name="getWorkflowStatus" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf">
-            <actionMapping>\"\"</actionMapping>
-            <outputActionMapping>http://tolkin.org/awf/AbstractWorkflowServicePort/getWorkflowStatusResponse</outputActionMapping>
-            <faultActionMapping faultName="InternalServerFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getWorkflowStatus/Fault/InternalServerFault</faultActionMapping>
-            <faultActionMapping faultName="ItemNotFoundFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getWorkflowStatus/Fault/ItemNotFoundFault</faultActionMapping>
-            <faultActionMapping faultName="AuthorizationFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getWorkflowStatus/Fault/AuthorizationFault</faultActionMapping>
-            <faultActionMapping faultName="InvalidArgumentFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getWorkflowStatus/Fault/InvalidArgumentFault</faultActionMapping>
-        </operation>
-        <operation name="deleteWorkflow" mep="http://www.w3.org/ns/wsdl/in-only" namespace="http://tolkin.org/awf">
-            <actionMapping>\"\"</actionMapping>
-        </operation>
-        <operation name="getActorStatus" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf">
-            <actionMapping>\"\"</actionMapping>
-            <outputActionMapping>http://tolkin.org/awf/AbstractWorkflowServicePort/getActorStatusResponse</outputActionMapping>
-            <faultActionMapping faultName="InternalServerFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getActorStatus/Fault/InternalServerFault</faultActionMapping>
-            <faultActionMapping faultName="ItemNotFoundFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getActorStatus/Fault/ItemNotFoundFault</faultActionMapping>
-            <faultActionMapping faultName="AuthorizationFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getActorStatus/Fault/AuthorizationFault</faultActionMapping>
-            <faultActionMapping faultName="InvalidArgumentFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getActorStatus/Fault/InvalidArgumentFault</faultActionMapping>
-        </operation>
-        <operation name="login" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf">
-            <actionMapping>\"\"</actionMapping>
-            <outputActionMapping>http://tolkin.org/awf/AbstractWorkflowServicePort/loginResponse</outputActionMapping>
-            <faultActionMapping faultName="InternalServerFault">http://tolkin.org/awf/AbstractWorkflowServicePort/login/Fault/InternalServerFault</faultActionMapping>
-            <faultActionMapping faultName="AuthorizationFault">http://tolkin.org/awf/AbstractWorkflowServicePort/login/Fault/AuthorizationFault</faultActionMapping>
-            <faultActionMapping faultName="InvalidArgumentFault">http://tolkin.org/awf/AbstractWorkflowServicePort/login/Fault/InvalidArgumentFault</faultActionMapping>
-        </operation>
-        <operation name="stopWorkflow" mep="http://www.w3.org/ns/wsdl/in-only" namespace="http://tolkin.org/awf">
-            <actionMapping>\"\"</actionMapping>
-        </operation>
-        <operation name="getSupportedPrograms" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf">
-            <actionMapping>\"\"</actionMapping>
-            <outputActionMapping>http://tolkin.org/awf/AbstractWorkflowServicePort/getSupportedProgramsResponse</outputActionMapping>
-            <faultActionMapping faultName="InternalServerFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getSupportedPrograms/Fault/InternalServerFault</faultActionMapping>
-            <faultActionMapping faultName="AuthorizationFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getSupportedPrograms/Fault/AuthorizationFault</faultActionMapping>
-            <faultActionMapping faultName="InvalidArgumentFault">http://tolkin.org/awf/AbstractWorkflowServicePort/getSupportedPrograms/Fault/InvalidArgumentFault</faultActionMapping>
-        </operation>
-        <operation name="submitWorkflow" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf">
-            <actionMapping>\"\"</actionMapping>
-            <outputActionMapping>http://tolkin.org/awf/AbstractWorkflowServicePort/submitWorkflowResponse</outputActionMapping>
-            <faultActionMapping faultName="InternalServerFault">http://tolkin.org/awf/AbstractWorkflowServicePort/submitWorkflow/Fault/InternalServerFault</faultActionMapping>
-            <faultActionMapping faultName="DataSizeLimitFault">http://tolkin.org/awf/AbstractWorkflowServicePort/submitWorkflow/Fault/DataSizeLimitFault</faultActionMapping>
-            <faultActionMapping faultName="AuthorizationFault">http://tolkin.org/awf/AbstractWorkflowServicePort/submitWorkflow/Fault/AuthorizationFault</faultActionMapping>
-            <faultActionMapping faultName="ParseFault">http://tolkin.org/awf/AbstractWorkflowServicePort/submitWorkflow/Fault/ParseFault</faultActionMapping>
-            <faultActionMapping faultName="WorkflowValidationFault">http://tolkin.org/awf/AbstractWorkflowServicePort/submitWorkflow/Fault/WorkflowValidationFault</faultActionMapping>
-            <faultActionMapping faultName="InvalidArgumentFault">http://tolkin.org/awf/AbstractWorkflowServicePort/submitWorkflow/Fault/InvalidArgumentFault</faultActionMapping>
-        </operation>
-    </service>
-</serviceGroup>
+<pre class="brush: xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!-- This file was auto-generated from WSDL --&gt;
+&lt;!-- by the Apache Axis2 version: 1.4.1  Built on : Aug 13, 2008 (05:03:35 LKT) --&gt;
+&lt;serviceGroup&gt;
+    &lt;service name="AbstractWorkflowService"&gt;
+        &lt;messageReceivers&gt;
+            &lt;messageReceiver mep="http://www.w3.org/ns/wsdl/in-only" class="org.tolkin.awf.AbstractWorkflowServiceMessageReceiverInOnly"/&gt;
+            &lt;messageReceiver mep="http://www.w3.org/ns/wsdl/in-out" class="org.tolkin.awf.AbstractWorkflowServiceMessageReceiverInOut"/&gt;
+        &lt;/messageReceivers&gt;
+        &lt;parameter name="ServiceClass"&gt;org.tolkin.awf.AbstractWorkflowServiceSkeleton&lt;/parameter&gt;
+        &lt;parameter name="useOriginalwsdl"&gt;true&lt;/parameter&gt;
+        &lt;parameter name="modifyUserWSDLPortAddress"&gt;true&lt;/parameter&gt;
+        &lt;operation name="resubmitWorkflow" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf"&gt;
+            &lt;actionMapping&gt;\"\"&lt;/actionMapping&gt;
+            &lt;outputActionMapping&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/resubmitWorkflowResponse&lt;/outputActionMapping&gt;
+            &lt;faultActionMapping faultName="InternalServerFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/resubmitWorkflow/Fault/InternalServerFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="DataSizeLimitFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/resubmitWorkflow/Fault/DataSizeLimitFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="AuthorizationFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/resubmitWorkflow/Fault/AuthorizationFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="InvalidArgumentFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/resubmitWorkflow/Fault/InvalidArgumentFault&lt;/faultActionMapping&gt;
+        &lt;/operation&gt;
+        &lt;operation name="logout" mep="http://www.w3.org/ns/wsdl/in-only" namespace="http://tolkin.org/awf"&gt;
+            &lt;actionMapping&gt;\"\"&lt;/actionMapping&gt;
+        &lt;/operation&gt;
+        &lt;operation name="getAllWorkflows" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf"&gt;
+            &lt;actionMapping&gt;\"\"&lt;/actionMapping&gt;
+            &lt;outputActionMapping&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getAllWorkflowsResponse&lt;/outputActionMapping&gt;
+            &lt;faultActionMapping faultName="InternalServerFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getAllWorkflows/Fault/InternalServerFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="AuthorizationFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getAllWorkflows/Fault/AuthorizationFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="InvalidArgumentFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getAllWorkflows/Fault/InvalidArgumentFault&lt;/faultActionMapping&gt;
+        &lt;/operation&gt;
+        &lt;operation name="getActorResult" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf"&gt;
+            &lt;actionMapping&gt;\"\"&lt;/actionMapping&gt;
+            &lt;outputActionMapping&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getActorResultResponse&lt;/outputActionMapping&gt;
+            &lt;faultActionMapping faultName="InternalServerFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getActorResult/Fault/InternalServerFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="ItemNotFoundFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getActorResult/Fault/ItemNotFoundFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="AuthorizationFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getActorResult/Fault/AuthorizationFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="InvalidStatusFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getActorResult/Fault/InvalidStatusFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="InvalidArgumentFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getActorResult/Fault/InvalidArgumentFault&lt;/faultActionMapping&gt;
+        &lt;/operation&gt;
+        &lt;operation name="getWorkflowStatus" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf"&gt;
+            &lt;actionMapping&gt;\"\"&lt;/actionMapping&gt;
+            &lt;outputActionMapping&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getWorkflowStatusResponse&lt;/outputActionMapping&gt;
+            &lt;faultActionMapping faultName="InternalServerFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getWorkflowStatus/Fault/InternalServerFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="ItemNotFoundFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getWorkflowStatus/Fault/ItemNotFoundFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="AuthorizationFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getWorkflowStatus/Fault/AuthorizationFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="InvalidArgumentFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getWorkflowStatus/Fault/InvalidArgumentFault&lt;/faultActionMapping&gt;
+        &lt;/operation&gt;
+        &lt;operation name="deleteWorkflow" mep="http://www.w3.org/ns/wsdl/in-only" namespace="http://tolkin.org/awf"&gt;
+            &lt;actionMapping&gt;\"\"&lt;/actionMapping&gt;
+        &lt;/operation&gt;
+        &lt;operation name="getActorStatus" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf"&gt;
+            &lt;actionMapping&gt;\"\"&lt;/actionMapping&gt;
+            &lt;outputActionMapping&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getActorStatusResponse&lt;/outputActionMapping&gt;
+            &lt;faultActionMapping faultName="InternalServerFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getActorStatus/Fault/InternalServerFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="ItemNotFoundFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getActorStatus/Fault/ItemNotFoundFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="AuthorizationFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getActorStatus/Fault/AuthorizationFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="InvalidArgumentFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getActorStatus/Fault/InvalidArgumentFault&lt;/faultActionMapping&gt;
+        &lt;/operation&gt;
+        &lt;operation name="login" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf"&gt;
+            &lt;actionMapping&gt;\"\"&lt;/actionMapping&gt;
+            &lt;outputActionMapping&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/loginResponse&lt;/outputActionMapping&gt;
+            &lt;faultActionMapping faultName="InternalServerFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/login/Fault/InternalServerFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="AuthorizationFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/login/Fault/AuthorizationFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="InvalidArgumentFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/login/Fault/InvalidArgumentFault&lt;/faultActionMapping&gt;
+        &lt;/operation&gt;
+        &lt;operation name="stopWorkflow" mep="http://www.w3.org/ns/wsdl/in-only" namespace="http://tolkin.org/awf"&gt;
+            &lt;actionMapping&gt;\"\"&lt;/actionMapping&gt;
+        &lt;/operation&gt;
+        &lt;operation name="getSupportedPrograms" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf"&gt;
+            &lt;actionMapping&gt;\"\"&lt;/actionMapping&gt;
+            &lt;outputActionMapping&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getSupportedProgramsResponse&lt;/outputActionMapping&gt;
+            &lt;faultActionMapping faultName="InternalServerFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getSupportedPrograms/Fault/InternalServerFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="AuthorizationFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getSupportedPrograms/Fault/AuthorizationFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="InvalidArgumentFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/getSupportedPrograms/Fault/InvalidArgumentFault&lt;/faultActionMapping&gt;
+        &lt;/operation&gt;
+        &lt;operation name="submitWorkflow" mep="http://www.w3.org/ns/wsdl/in-out" namespace="http://tolkin.org/awf"&gt;
+            &lt;actionMapping&gt;\"\"&lt;/actionMapping&gt;
+            &lt;outputActionMapping&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/submitWorkflowResponse&lt;/outputActionMapping&gt;
+            &lt;faultActionMapping faultName="InternalServerFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/submitWorkflow/Fault/InternalServerFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="DataSizeLimitFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/submitWorkflow/Fault/DataSizeLimitFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="AuthorizationFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/submitWorkflow/Fault/AuthorizationFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="ParseFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/submitWorkflow/Fault/ParseFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="WorkflowValidationFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/submitWorkflow/Fault/WorkflowValidationFault&lt;/faultActionMapping&gt;
+            &lt;faultActionMapping faultName="InvalidArgumentFault"&gt;http://tolkin.org/awf/AbstractWorkflowServicePort/submitWorkflow/Fault/InvalidArgumentFault&lt;/faultActionMapping&gt;
+        &lt;/operation&gt;
+    &lt;/service&gt;
+&lt;/serviceGroup&gt;
 
-
+</pre>

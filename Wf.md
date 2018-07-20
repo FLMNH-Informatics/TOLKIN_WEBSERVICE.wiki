@@ -1,8 +1,8 @@
 
-#ifndef __WORKFLOW_H
+<pre class="brush: plain">#ifndef __WORKFLOW_H
 #define __WORKFLOW_H
 
-#include <sys/types.h>
+#include &lt;sys/types.h&gt;
 
 /* Status of actor stored in database. */
 #define ACTOR_NOT_STARTED 1
@@ -61,4 +61,4 @@ int TELL_CHILD(pid_t pid);
 int WAIT_CHILD(void);
 
 #endif
-
+</pre>

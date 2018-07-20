@@ -1,5 +1,5 @@
 
-package edu.ufl.flmnh.db;
+<pre class="brush: java">package edu.ufl.flmnh.db;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -177,14 +177,14 @@ public class Workflow implements Serializable {
 	private Date finishingTime;
 
 	@OneToMany(fetch = FetchType.LAZY , mappedBy = "primaryKey.workflow" )
-	private List<Actor> allActors = new ArrayList<Actor>();
+	private List&lt;Actor&gt; allActors = new ArrayList&lt;Actor&gt;();
 
 	public Workflow() { }
 
-	public List<Actor> getAllActors() { return allActors; }
-	public void setAllActors(List<Actor> actors) { this.allActors = actors; }
+	public List&lt;Actor&gt; getAllActors() { return allActors; }
+	public void setAllActors(List&lt;Actor&gt; actors) { this.allActors = actors; }
 
-	//Getters&Setters
+	//Getters&amp;Setters
 	public Long getId() { return id; }
 
 	public String getName() { return name; }
@@ -221,4 +221,4 @@ public class Workflow implements Serializable {
 	public void setFinishingTime(Date time) { this.finishingTime = time; }
 }
 
-
+</pre>

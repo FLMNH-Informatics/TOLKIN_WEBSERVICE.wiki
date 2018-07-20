@@ -1,10 +1,10 @@
 
-#include <sys/types.h>
-#include <unistd.h>
-#include <syslog.h>
-#include <errno.h>
-#include <string.h>
-#include <stdlib.h>
+<pre class="brush: plain">#include &lt;sys/types.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;syslog.h&gt;
+#include &lt;errno.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
 
 #include "wf.h"
 
@@ -25,7 +25,7 @@ static int pfd1[2] , pfd2[2];
 void
 TELL_WAIT(void)
 {
-	if(pipe(pfd1) < 0 || pipe(pfd2) < 0) {
+	if(pipe(pfd1) &lt; 0 || pipe(pfd2) &lt; 0) {
 		syslog(LOG_ERR , 
 			"Can't create pipes for parent-child synchronization");	
 		exit(1);
@@ -46,7 +46,7 @@ void
 WAIT_PARENT(void)
 {
 	char	c;
-	if( read(pfd1[0] , &c , 1) != 1 ) {
+	if( read(pfd1[0] , &amp;c , 1) != 1 ) {
 		syslog(LOG_ERR , 
 			"Child read error in parent-child synchronization");
 		exit(1);
@@ -74,7 +74,7 @@ int
 WAIT_CHILD(void)
 {
 	char	c;
-	if(read(pfd2[0] , &c , 1) != 1) {
+	if(read(pfd2[0] , &amp;c , 1) != 1) {
 		syslog(LOG_ERR , 
 			"Parent read error in parent-child synchronization");
 		return 1;
@@ -87,4 +87,4 @@ WAIT_CHILD(void)
 
 	return 0;
 }
-
+</pre>

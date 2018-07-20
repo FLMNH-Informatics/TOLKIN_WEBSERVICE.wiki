@@ -1,11 +1,11 @@
 
-#!/bin/bash
+<pre class="brush: bash">#!/bin/bash
 
 SQL_FILE="wk.sql"
 
 # Only postgres can run this script
 if [ "$(id -nu)" != "postgres" ]; then
-	echo "This script must be run by user postgres" 1>&2
+	echo "This script must be run by user postgres" 1&gt;&amp;2
 	exit 1
 fi
 
@@ -19,4 +19,4 @@ else
 	echo "No sql file exists."
 	exit 1
 fi
-
+</pre>

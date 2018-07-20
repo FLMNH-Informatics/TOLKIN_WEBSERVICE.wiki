@@ -1,5 +1,5 @@
 
- 
+<pre class="brush: java"> 
 package edu.ufl.flmnh;
 
 import edu.ufl.flmnh.WorkflowBuilder.AbstractActor;
@@ -11,4 +11,4 @@ class ClustalW2ShellBuilder extends ShellBuilder {
 	}
 
 }
-
+</pre>

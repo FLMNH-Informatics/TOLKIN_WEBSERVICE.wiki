@@ -1,5 +1,5 @@
 
-package edu.ufl.flmnh;
+<pre class="brush: java">package edu.ufl.flmnh;
 
 import org.jdom.Element;
 import edu.ufl.flmnh.WorkflowBuilder.AbstractActor;
@@ -22,33 +22,33 @@ final class RaxmlShellBuilder extends ShellBuilder {
 	 * The following is based on RAxML 7.0.4 Manual, which can be downloaded
 	 * from http://icwww.epfl.ch/~stamatak/index-Dateien/countManual7.0.4.php.
 	 * 
-	 * <program name="RAxML">
-	 *   <input name="sequenceFileInput" type="relaxed-phylip" optional="false">
-	 *   	<comment>RAxML only accepts relaxed PHYLIP format</comment>
-	 *   </input>
+	 * &lt;program name="RAxML"&gt;
+	 *   &lt;input name="sequenceFileInput" type="relaxed-phylip" optional="false"&gt;
+	 *   	&lt;comment&gt;RAxML only accepts relaxed PHYLIP format&lt;/comment&gt;
+	 *   &lt;/input&gt;
 	 *   
-	 *   <parameter name="nucleotideSubstitutionModel" 
+	 *   &lt;parameter name="nucleotideSubstitutionModel" 
 	 *   			optional="false"
 	 *   			default="GTRCAT"
-	 *   			xsi:type="sp:StringParameter">
-	 *   	<comment>The model of nucleotide substitution to be used</comment>
-	 *   	<choice>GTRCAT</choice>
-	 *   	<choice>GTRMIX</choice>
-	 *   	<choice>GTRGAMMA</choice>
-	 *   	<choice>GTRCAT_GAMMA</choice>
-	 *   	<choice>GTRGAMMAI</choice>
-	 *   	<choice>GTRMIXI</choice>
-	 *   	<choice>GTRCAT_GAMMAI</choice>
-	 *   </parameter>
+	 *   			xsi:type="sp:StringParameter"&gt;
+	 *   	&lt;comment&gt;The model of nucleotide substitution to be used&lt;/comment&gt;
+	 *   	&lt;choice&gt;GTRCAT&lt;/choice&gt;
+	 *   	&lt;choice&gt;GTRMIX&lt;/choice&gt;
+	 *   	&lt;choice&gt;GTRGAMMA&lt;/choice&gt;
+	 *   	&lt;choice&gt;GTRCAT_GAMMA&lt;/choice&gt;
+	 *   	&lt;choice&gt;GTRGAMMAI&lt;/choice&gt;
+	 *   	&lt;choice&gt;GTRMIXI&lt;/choice&gt;
+	 *   	&lt;choice&gt;GTRCAT_GAMMAI&lt;/choice&gt;
+	 *   &lt;/parameter&gt;
 	 *   
-	 *   <parameter name="numberOfRuns" optional="false" default="1" xsi:type="sp:IntegerParameter">
-	 *   	<comment>The number of alternative runs on distinct starting trees</comment>
-	 *   </parameter>
+	 *   &lt;parameter name="numberOfRuns" optional="false" default="1" xsi:type="sp:IntegerParameter"&gt;
+	 *   	&lt;comment&gt;The number of alternative runs on distinct starting trees&lt;/comment&gt;
+	 *   &lt;/parameter&gt;
 	 *   
-	 *   <output name="treeOutput" type="newick">
+	 *   &lt;output name="treeOutput" type="newick"&gt;
 	 *   	
-	 *   </output>
-	 * </program>
+	 *   &lt;/output&gt;
+	 * &lt;/program&gt;
 	 * 
 	 * Three executives can be chosen for RAxML, namely raxmlHPC, raxmlHPC-MPI,
 	 * and raxmlHPC-Pthreads. We will choose among them a suitable one according
@@ -134,7 +134,7 @@ final class RaxmlShellBuilder extends ShellBuilder {
 			try { nRuns = Integer.parseInt(nRunsPara); }
 			catch (NumberFormatException e) { nRuns = MAX_RUNS; }
 		}
-		if(nRuns > MAX_RUNS) nRuns = MAX_RUNS;
+		if(nRuns &gt; MAX_RUNS) nRuns = MAX_RUNS;
 
 		//-----Deal with outputs-----
 
@@ -150,7 +150,7 @@ final class RaxmlShellBuilder extends ShellBuilder {
 			builder.append(" -N " + nRuns);
 		builder.append(" -n ");
 		builder.append(OUTPUT_FILE_NAME);
-		builder.append(" -T 4 >std.out; ");
+		builder.append(" -T 4 &gt;std.out; ");
 		builder.append("tar czf ");
 		builder.append(aa.name);
 		builder.append(".tar.gz *");
@@ -161,4 +161,4 @@ final class RaxmlShellBuilder extends ShellBuilder {
 		return builder.toString();
 	}
 }
-
+</pre>

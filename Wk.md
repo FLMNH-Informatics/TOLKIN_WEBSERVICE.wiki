@@ -1,5 +1,5 @@
 
-CREATE TYPE workflow_status AS ENUM ('not-started' , 'failed-to-start' , 'running' , 'stopped', 'finished' , 'failed');
+<pre class="brush: sql">CREATE TYPE workflow_status AS ENUM ('not-started' , 'failed-to-start' , 'running' , 'stopped', 'finished' , 'failed');
 CREATE TYPE workflow_director AS ENUM ('SDF' , 'DDF' , 'PN');
 
 CREATE TABLE workflows (
@@ -44,4 +44,4 @@ CREATE TABLE actors (
 	PRIMARY KEY (workflow_id , name)
 );
 ALTER TABLE public.actors OWNER TO postgres;
-
+</pre>

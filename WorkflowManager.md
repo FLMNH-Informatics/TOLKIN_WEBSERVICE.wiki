@@ -1,5 +1,5 @@
 
-package edu.ufl.flmnh;
+<pre class="brush: java">package edu.ufl.flmnh;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -445,7 +445,7 @@ public class WorkflowManager {
 			channel.connect(10000);
 			// Wait 10 seconds to check if we get a 0 exit status back.
 			int tryClosed = 10;
-			while( --tryClosed >= 0 ) {
+			while( --tryClosed &gt;= 0 ) {
 				if( channel.isClosed() ) {
 					if ( channel.getExitStatus() != 0 ) return false;
 					else break;
@@ -458,7 +458,7 @@ public class WorkflowManager {
 			File[] files = new File(srcDir).listFiles();
 			int len;
 			if( files != null) {
-				for(int i = 0 ; i < files.length ; i++) {
+				for(int i = 0 ; i &lt; files.length ; i++) {
 					cmd = "scp -p -t " + targetDir + 
 						  "/" + files[i].getName();
 					channel = sshSession.openChannel("exec");
@@ -477,7 +477,7 @@ public class WorkflowManager {
 					fis = new FileInputStream(files[i]);
 					while(true) {
 						len = fis.read(buffer , 0 , buffer.length);
-						if( len <= 0 ) break;
+						if( len &lt;= 0 ) break;
 						os.write(buffer , 0 , len);
 					}
 					buffer[0] = 0;
@@ -576,7 +576,7 @@ public class WorkflowManager {
 	 */
 	private void _establishSSHSession() throws JSchException {
 		// If we still have the old session connected, disconnect it.
-		if( sshSession != null && sshSession.isConnected() )
+		if( sshSession != null &amp;&amp; sshSession.isConnected() )
 			sshSession.disconnect();
 
 		jsch = new JSch();
@@ -611,7 +611,7 @@ public class WorkflowManager {
 		Random generator = new Random();
 		StringBuilder builder = new StringBuilder();
 
-		for(int i = 0 ; i < length ; i++)
+		for(int i = 0 ; i &lt; length ; i++)
 			builder.append(letters[generator.nextInt(letters.length)]);
 
 		return builder.toString();
@@ -625,4 +625,4 @@ public class WorkflowManager {
 			 'R' , 'S' , 'T' , 'U' , 'V' , 'W' , 'X' , 'Y' , 'Z' , '_' , '1' , '2' , 
 			 '3' , '4' , '5' , '6' , '7' , '8' , '9' , '0'};
 }
-
+</pre>

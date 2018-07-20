@@ -1,456 +1,456 @@
 
-<?xml version="1.0" encoding="UTF-8"?>
-<wsdl:definitions name="AbstractWorkflowService" targetNamespace="http://tolkin.org/awf" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:awf="http://tolkin.org/awf" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:faults="http://tolkin.org/awf/faults" xmlns="http://schemas.xmlsoap.org/wsdl/">
-<wsdl:documentation>
-  	<p>The Abstract Workflow Web Service provides an interface for users 
-	to submit and manage their abstract workflows.</p>
-  </wsdl:documentation>
-  <wsdl:types>
-    <xsd:schema elementFormDefault="qualified" targetNamespace="http://tolkin.org/awf">
-		<xsd:import namespace="http://tolkin.org/awf/faults" schemaLocation="awf_exceptions.xsd"/>
-		<xsd:include schemaLocation="awf_messages.xsd"/>
-	</xsd:schema>
-  </wsdl:types>
-  <wsdl:message name="DataSizeLimitFault">
-    <wsdl:part name="parameters" element="faults:DataSizeLimitFault">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="WorkflowValidationFault">
-    <wsdl:part name="parameters" element="faults:WorkflowValidationFault">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="getSupportedProgramsResponse">
-    <wsdl:part name="parameters" element="awf:getSupportedProgramsResponse">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="login">
-    <wsdl:part name="parameters" element="awf:login">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="getActorResult">
-    <wsdl:part name="parameters" element="awf:getActorResult">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="getActorStatus">
-    <wsdl:part name="parameters" element="awf:getActorStatus">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="submitWorkflow">
-    <wsdl:part name="parameters" element="awf:submitWorkflow">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="ItemNotFoundFault">
-    <wsdl:part name="parameters" element="faults:ItemNotFoundFault">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="InvalidStatusFault">
-    <wsdl:part name="parameters" element="faults:InvalidStatusFault">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="logout">
-    <wsdl:part name="parameters" element="awf:logout">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="getWorkflowStatus">
-    <wsdl:part name="parameters" element="awf:getWorkflowStatus">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="loginResponse">
-    <wsdl:part name="parameters" element="awf:loginResponse">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="getAllWorkflows">
-    <wsdl:part name="parameters" element="awf:getAllWorkflows">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="getSupportedPrograms">
-    <wsdl:part name="parameters" element="awf:getSupportedPrograms">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="resubmitWorkflow">
-    <wsdl:part name="parameters" element="awf:resubmitWorkflow">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="getActorResultResponse">
-    <wsdl:part name="parameters" element="awf:getActorResultResponse">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="getWorkflowStatusResponse">
-    <wsdl:part name="parameters" element="awf:getWorkflowStatusResponse">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="getAllWorkflowsResponse">
-    <wsdl:part name="parameters" element="awf:getAllWorkflowsResponse">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="getActorStatusResponse">
-    <wsdl:part name="parameters" element="awf:getActorStatusResponse">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="resubmitWorkflowResponse">
-    <wsdl:part name="parameters" element="awf:resubmitWorkflowResponse">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="submitWorkflowResponse">
-    <wsdl:part name="parameters" element="awf:submitWorkflowResponse">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="InvalidArgumentFault">
-    <wsdl:part name="parameters" element="faults:InvalidArgumentFault">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="InternalServerFault">
-    <wsdl:part name="parameters" element="faults:InternalServerFault">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="AuthorizationFault">
-    <wsdl:part name="parameters" element="faults:AuthorizationFault">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="ParseFault">
-    <wsdl:part name="parameters" element="faults:ParseFault">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="deleteWorkflow">
-    <wsdl:part name="parameters" element="awf:deleteWorkflow">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:message name="stopWorkflow">
-    <wsdl:part name="parameters" element="awf:stopWorkflow">
-    </wsdl:part>
-  </wsdl:message>
-  <wsdl:portType name="AbstractWorkflowServicePort">
-    <wsdl:operation name="login">
-<wsdl:documentation>User login.</wsdl:documentation>
-      <wsdl:input message="awf:login">
-    </wsdl:input>
-      <wsdl:output message="awf:loginResponse">
-    </wsdl:output>
-      <wsdl:fault name="InternalServerFault" message="awf:InternalServerFault">
-    </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault">
-    </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault">
-    </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="logout">
-<wsdl:documentation>User logout.</wsdl:documentation>
-      <wsdl:input message="awf:logout">
-    </wsdl:input>
-    </wsdl:operation>
-    <wsdl:operation name="getSupportedPrograms">
-<wsdl:documentation>Require the list of all supported programs.</wsdl:documentation>
-      <wsdl:input message="awf:getSupportedPrograms">
-    </wsdl:input>
-      <wsdl:output message="awf:getSupportedProgramsResponse">
-    </wsdl:output>
-      <wsdl:fault name="InternalServerFault" message="awf:InternalServerFault">
-    </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault">
-    </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault">
-    </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="submitWorkflow">
-<wsdl:documentation>Submit an abstract workflow.</wsdl:documentation>
-      <wsdl:input message="awf:submitWorkflow">
-    </wsdl:input>
-      <wsdl:output message="awf:submitWorkflowResponse">
-    </wsdl:output>
-      <wsdl:fault name="InternalServerFault" message="awf:InternalServerFault">
-    </wsdl:fault>
-      <wsdl:fault name="DataSizeLimitFault" message="awf:DataSizeLimitFault">
-    </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault">
-    </wsdl:fault>
-      <wsdl:fault name="ParseFault" message="awf:ParseFault">
-    </wsdl:fault>
-      <wsdl:fault name="WorkflowValidationFault" message="awf:WorkflowValidationFault">
-    </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault">
-    </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="resubmitWorkflow">
-<wsdl:documentation>Resubmit an abstract workflow with different input.</wsdl:documentation>
-      <wsdl:input message="awf:resubmitWorkflow">
-    </wsdl:input>
-      <wsdl:output message="awf:resubmitWorkflowResponse">
-    </wsdl:output>
-      <wsdl:fault name="InternalServerFault" message="awf:InternalServerFault">
-    </wsdl:fault>
-      <wsdl:fault name="DataSizeLimitFault" message="awf:DataSizeLimitFault">
-    </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault">
-    </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault">
-    </wsdl:fault>
-    <wsdl:fault name="WorkflowValidationFault" message="awf:WorkflowValidationFault"/>
-    </wsdl:operation>
-    <wsdl:operation name="getAllWorkflows">
-<wsdl:documentation>Return all abstract workflows submitted by the user.</wsdl:documentation>
-      <wsdl:input message="awf:getAllWorkflows">
-    </wsdl:input>
-      <wsdl:output message="awf:getAllWorkflowsResponse">
-    </wsdl:output>
-      <wsdl:fault name="InternalServerFault" message="awf:InternalServerFault">
-    </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault">
-    </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault">
-    </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="getWorkflowStatus">
-<wsdl:documentation>Return status of an abstract workflow.</wsdl:documentation>
-      <wsdl:input message="awf:getWorkflowStatus">
-    </wsdl:input>
-      <wsdl:output message="awf:getWorkflowStatusResponse">
-    </wsdl:output>
-      <wsdl:fault name="InternalServerFault" message="awf:InternalServerFault">
-    </wsdl:fault>
-      <wsdl:fault name="ItemNotFoundFault" message="awf:ItemNotFoundFault">
-    </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault">
-    </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault">
-    </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="getActorStatus">
-<wsdl:documentation>Return status of an actor in an abstract workflow.</wsdl:documentation>
-      <wsdl:input message="awf:getActorStatus">
-    </wsdl:input>
-      <wsdl:output message="awf:getActorStatusResponse">
-    </wsdl:output>
-      <wsdl:fault name="InternalServerFault" message="awf:InternalServerFault">
-    </wsdl:fault>
-      <wsdl:fault name="ItemNotFoundFault" message="awf:ItemNotFoundFault">
-    </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault">
-    </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault">
-    </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="getActorResult">
-<wsdl:documentation>Return result of a finished actor.</wsdl:documentation>
-      <wsdl:input message="awf:getActorResult">
-    </wsdl:input>
-      <wsdl:output message="awf:getActorResultResponse">
-    </wsdl:output>
-      <wsdl:fault name="InternalServerFault" message="awf:InternalServerFault">
-    </wsdl:fault>
-      <wsdl:fault name="ItemNotFoundFault" message="awf:ItemNotFoundFault">
-    </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault">
-    </wsdl:fault>
-      <wsdl:fault name="InvalidStatusFault" message="awf:InvalidStatusFault">
-    </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault">
-    </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="stopWorkflow">
-<wsdl:documentation>Stop the execution of an abstract workflow.</wsdl:documentation>
-      <wsdl:input message="awf:stopWorkflow">
-    </wsdl:input>
-    </wsdl:operation>
-    <wsdl:operation name="deleteWorkflow">
-<wsdl:documentation>Delete an abstract workflow. This operation in unrecoverable.
-      </wsdl:documentation>
-      <wsdl:input message="awf:deleteWorkflow">
-    </wsdl:input>
-    </wsdl:operation>
-  </wsdl:portType>
-  <wsdl:binding name="AbstractWorkflowServicePort" type="awf:AbstractWorkflowServicePort">
-    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
-    <wsdl:operation name="login">
-      <soap:operation soapAction="" style="document"/>
-      <wsdl:input>
-        <soap:body use="literal"/>
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal"/>
-      </wsdl:output>
-      <wsdl:fault name="InternalServerFault">
-        <soap:fault name="InternalServerFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault">
-        <soap:fault name="AuthorizationFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault">
-        <soap:fault name="InvalidArgumentFault" use="literal"/>
-      </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="logout">
-      <soap:operation soapAction="" style="document"/>
-      <wsdl:input>
-        <soap:body use="literal"/>
-      </wsdl:input>
-    </wsdl:operation>
-    <wsdl:operation name="getSupportedPrograms">
-      <soap:operation soapAction="" style="document"/>
-      <wsdl:input>
-        <soap:body use="literal"/>
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal"/>
-      </wsdl:output>
-      <wsdl:fault name="InternalServerFault">
-        <soap:fault name="InternalServerFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault">
-        <soap:fault name="AuthorizationFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault">
-        <soap:fault name="InvalidArgumentFault" use="literal"/>
-      </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="submitWorkflow">
-      <soap:operation soapAction="" style="document"/>
-      <wsdl:input>
-        <soap:body use="literal"/>
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal"/>
-      </wsdl:output>
-      <wsdl:fault name="InternalServerFault">
-        <soap:fault name="InternalServerFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="DataSizeLimitFault">
-        <soap:fault name="DataSizeLimitFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault">
-        <soap:fault name="AuthorizationFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="ParseFault">
-        <soap:fault name="ParseFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="WorkflowValidationFault">
-        <soap:fault name="WorkflowValidationFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault">
-        <soap:fault name="InvalidArgumentFault" use="literal"/>
-      </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="resubmitWorkflow">
-      <soap:operation soapAction="" style="document"/>
-      <wsdl:input>
-        <soap:body use="literal"/>
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal"/>
-      </wsdl:output>
-      <wsdl:fault name="InternalServerFault">
-        <soap:fault name="InternalServerFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="DataSizeLimitFault">
-        <soap:fault name="DataSizeLimitFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault">
-        <soap:fault name="AuthorizationFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault">
-        <soap:fault name="InvalidArgumentFault" use="literal"/>
-      </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="getAllWorkflows">
-      <soap:operation soapAction="" style="document"/>
-      <wsdl:input>
-        <soap:body use="literal"/>
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal"/>
-      </wsdl:output>
-      <wsdl:fault name="InternalServerFault">
-        <soap:fault name="InternalServerFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault">
-        <soap:fault name="AuthorizationFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault">
-        <soap:fault name="InvalidArgumentFault" use="literal"/>
-      </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="getWorkflowStatus">
-      <soap:operation soapAction="" style="document"/>
-      <wsdl:input>
-        <soap:body use="literal"/>
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal"/>
-      </wsdl:output>
-      <wsdl:fault name="InternalServerFault">
-        <soap:fault name="InternalServerFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="ItemNotFoundFault">
-        <soap:fault name="ItemNotFoundFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault">
-        <soap:fault name="AuthorizationFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault">
-        <soap:fault name="InvalidArgumentFault" use="literal"/>
-      </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="getActorStatus">
-      <soap:operation soapAction="" style="document"/>
-      <wsdl:input>
-        <soap:body use="literal"/>
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal"/>
-      </wsdl:output>
-      <wsdl:fault name="InternalServerFault">
-        <soap:fault name="InternalServerFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="ItemNotFoundFault">
-        <soap:fault name="ItemNotFoundFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault">
-        <soap:fault name="AuthorizationFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault">
-        <soap:fault name="InvalidArgumentFault" use="literal"/>
-      </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="getActorResult">
-      <soap:operation soapAction="" style="document"/>
-      <wsdl:input>
-        <soap:body use="literal"/>
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal"/>
-      </wsdl:output>
-      <wsdl:fault name="InternalServerFault">
-        <soap:fault name="InternalServerFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="ItemNotFoundFault">
-        <soap:fault name="ItemNotFoundFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="AuthorizationFault">
-        <soap:fault name="AuthorizationFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="InvalidStatusFault">
-        <soap:fault name="InvalidStatusFault" use="literal"/>
-      </wsdl:fault>
-      <wsdl:fault name="InvalidArgumentFault">
-        <soap:fault name="InvalidArgumentFault" use="literal"/>
-      </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="stopWorkflow">
-      <soap:operation soapAction="" style="document"/>
-      <wsdl:input>
-        <soap:body use="literal"/>
-      </wsdl:input>
-    </wsdl:operation>
-    <wsdl:operation name="deleteWorkflow">
-      <soap:operation soapAction="" style="document"/>
-      <wsdl:input>
-        <soap:body use="literal"/>
-      </wsdl:input>
-    </wsdl:operation>
-  </wsdl:binding>
-  <wsdl:service name="AbstractWorkflowService">
-    <wsdl:port name="AbstractWorkflowServicePort" binding="awf:AbstractWorkflowServicePort">
-      <soap:address location="http://localhost:8080/axis2/services/awf"/>
-    </wsdl:port>
-  </wsdl:service>
-</wsdl:definitions>
-
+<pre class="brush: xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;wsdl:definitions name="AbstractWorkflowService" targetNamespace="http://tolkin.org/awf" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:awf="http://tolkin.org/awf" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:faults="http://tolkin.org/awf/faults" xmlns="http://schemas.xmlsoap.org/wsdl/"&gt;
+&lt;wsdl:documentation&gt;
+  	&lt;p&gt;The Abstract Workflow Web Service provides an interface for users 
+	to submit and manage their abstract workflows.&lt;/p&gt;
+  &lt;/wsdl:documentation&gt;
+  &lt;wsdl:types&gt;
+    &lt;xsd:schema elementFormDefault="qualified" targetNamespace="http://tolkin.org/awf"&gt;
+		&lt;xsd:import namespace="http://tolkin.org/awf/faults" schemaLocation="awf_exceptions.xsd"/&gt;
+		&lt;xsd:include schemaLocation="awf_messages.xsd"/&gt;
+	&lt;/xsd:schema&gt;
+  &lt;/wsdl:types&gt;
+  &lt;wsdl:message name="DataSizeLimitFault"&gt;
+    &lt;wsdl:part name="parameters" element="faults:DataSizeLimitFault"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="WorkflowValidationFault"&gt;
+    &lt;wsdl:part name="parameters" element="faults:WorkflowValidationFault"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="getSupportedProgramsResponse"&gt;
+    &lt;wsdl:part name="parameters" element="awf:getSupportedProgramsResponse"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="login"&gt;
+    &lt;wsdl:part name="parameters" element="awf:login"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="getActorResult"&gt;
+    &lt;wsdl:part name="parameters" element="awf:getActorResult"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="getActorStatus"&gt;
+    &lt;wsdl:part name="parameters" element="awf:getActorStatus"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="submitWorkflow"&gt;
+    &lt;wsdl:part name="parameters" element="awf:submitWorkflow"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="ItemNotFoundFault"&gt;
+    &lt;wsdl:part name="parameters" element="faults:ItemNotFoundFault"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="InvalidStatusFault"&gt;
+    &lt;wsdl:part name="parameters" element="faults:InvalidStatusFault"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="logout"&gt;
+    &lt;wsdl:part name="parameters" element="awf:logout"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="getWorkflowStatus"&gt;
+    &lt;wsdl:part name="parameters" element="awf:getWorkflowStatus"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="loginResponse"&gt;
+    &lt;wsdl:part name="parameters" element="awf:loginResponse"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="getAllWorkflows"&gt;
+    &lt;wsdl:part name="parameters" element="awf:getAllWorkflows"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="getSupportedPrograms"&gt;
+    &lt;wsdl:part name="parameters" element="awf:getSupportedPrograms"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="resubmitWorkflow"&gt;
+    &lt;wsdl:part name="parameters" element="awf:resubmitWorkflow"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="getActorResultResponse"&gt;
+    &lt;wsdl:part name="parameters" element="awf:getActorResultResponse"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="getWorkflowStatusResponse"&gt;
+    &lt;wsdl:part name="parameters" element="awf:getWorkflowStatusResponse"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="getAllWorkflowsResponse"&gt;
+    &lt;wsdl:part name="parameters" element="awf:getAllWorkflowsResponse"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="getActorStatusResponse"&gt;
+    &lt;wsdl:part name="parameters" element="awf:getActorStatusResponse"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="resubmitWorkflowResponse"&gt;
+    &lt;wsdl:part name="parameters" element="awf:resubmitWorkflowResponse"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="submitWorkflowResponse"&gt;
+    &lt;wsdl:part name="parameters" element="awf:submitWorkflowResponse"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="InvalidArgumentFault"&gt;
+    &lt;wsdl:part name="parameters" element="faults:InvalidArgumentFault"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="InternalServerFault"&gt;
+    &lt;wsdl:part name="parameters" element="faults:InternalServerFault"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="AuthorizationFault"&gt;
+    &lt;wsdl:part name="parameters" element="faults:AuthorizationFault"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="ParseFault"&gt;
+    &lt;wsdl:part name="parameters" element="faults:ParseFault"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="deleteWorkflow"&gt;
+    &lt;wsdl:part name="parameters" element="awf:deleteWorkflow"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="stopWorkflow"&gt;
+    &lt;wsdl:part name="parameters" element="awf:stopWorkflow"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:portType name="AbstractWorkflowServicePort"&gt;
+    &lt;wsdl:operation name="login"&gt;
+&lt;wsdl:documentation&gt;User login.&lt;/wsdl:documentation&gt;
+      &lt;wsdl:input message="awf:login"&gt;
+    &lt;/wsdl:input&gt;
+      &lt;wsdl:output message="awf:loginResponse"&gt;
+    &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault" message="awf:InternalServerFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault"&gt;
+    &lt;/wsdl:fault&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="logout"&gt;
+&lt;wsdl:documentation&gt;User logout.&lt;/wsdl:documentation&gt;
+      &lt;wsdl:input message="awf:logout"&gt;
+    &lt;/wsdl:input&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="getSupportedPrograms"&gt;
+&lt;wsdl:documentation&gt;Require the list of all supported programs.&lt;/wsdl:documentation&gt;
+      &lt;wsdl:input message="awf:getSupportedPrograms"&gt;
+    &lt;/wsdl:input&gt;
+      &lt;wsdl:output message="awf:getSupportedProgramsResponse"&gt;
+    &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault" message="awf:InternalServerFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault"&gt;
+    &lt;/wsdl:fault&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="submitWorkflow"&gt;
+&lt;wsdl:documentation&gt;Submit an abstract workflow.&lt;/wsdl:documentation&gt;
+      &lt;wsdl:input message="awf:submitWorkflow"&gt;
+    &lt;/wsdl:input&gt;
+      &lt;wsdl:output message="awf:submitWorkflowResponse"&gt;
+    &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault" message="awf:InternalServerFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="DataSizeLimitFault" message="awf:DataSizeLimitFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="ParseFault" message="awf:ParseFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="WorkflowValidationFault" message="awf:WorkflowValidationFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault"&gt;
+    &lt;/wsdl:fault&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="resubmitWorkflow"&gt;
+&lt;wsdl:documentation&gt;Resubmit an abstract workflow with different input.&lt;/wsdl:documentation&gt;
+      &lt;wsdl:input message="awf:resubmitWorkflow"&gt;
+    &lt;/wsdl:input&gt;
+      &lt;wsdl:output message="awf:resubmitWorkflowResponse"&gt;
+    &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault" message="awf:InternalServerFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="DataSizeLimitFault" message="awf:DataSizeLimitFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault"&gt;
+    &lt;/wsdl:fault&gt;
+    &lt;wsdl:fault name="WorkflowValidationFault" message="awf:WorkflowValidationFault"/&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="getAllWorkflows"&gt;
+&lt;wsdl:documentation&gt;Return all abstract workflows submitted by the user.&lt;/wsdl:documentation&gt;
+      &lt;wsdl:input message="awf:getAllWorkflows"&gt;
+    &lt;/wsdl:input&gt;
+      &lt;wsdl:output message="awf:getAllWorkflowsResponse"&gt;
+    &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault" message="awf:InternalServerFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault"&gt;
+    &lt;/wsdl:fault&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="getWorkflowStatus"&gt;
+&lt;wsdl:documentation&gt;Return status of an abstract workflow.&lt;/wsdl:documentation&gt;
+      &lt;wsdl:input message="awf:getWorkflowStatus"&gt;
+    &lt;/wsdl:input&gt;
+      &lt;wsdl:output message="awf:getWorkflowStatusResponse"&gt;
+    &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault" message="awf:InternalServerFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="ItemNotFoundFault" message="awf:ItemNotFoundFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault"&gt;
+    &lt;/wsdl:fault&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="getActorStatus"&gt;
+&lt;wsdl:documentation&gt;Return status of an actor in an abstract workflow.&lt;/wsdl:documentation&gt;
+      &lt;wsdl:input message="awf:getActorStatus"&gt;
+    &lt;/wsdl:input&gt;
+      &lt;wsdl:output message="awf:getActorStatusResponse"&gt;
+    &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault" message="awf:InternalServerFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="ItemNotFoundFault" message="awf:ItemNotFoundFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault"&gt;
+    &lt;/wsdl:fault&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="getActorResult"&gt;
+&lt;wsdl:documentation&gt;Return result of a finished actor.&lt;/wsdl:documentation&gt;
+      &lt;wsdl:input message="awf:getActorResult"&gt;
+    &lt;/wsdl:input&gt;
+      &lt;wsdl:output message="awf:getActorResultResponse"&gt;
+    &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault" message="awf:InternalServerFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="ItemNotFoundFault" message="awf:ItemNotFoundFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault" message="awf:AuthorizationFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidStatusFault" message="awf:InvalidStatusFault"&gt;
+    &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault" message="awf:InvalidArgumentFault"&gt;
+    &lt;/wsdl:fault&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="stopWorkflow"&gt;
+&lt;wsdl:documentation&gt;Stop the execution of an abstract workflow.&lt;/wsdl:documentation&gt;
+      &lt;wsdl:input message="awf:stopWorkflow"&gt;
+    &lt;/wsdl:input&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="deleteWorkflow"&gt;
+&lt;wsdl:documentation&gt;Delete an abstract workflow. This operation in unrecoverable.
+      &lt;/wsdl:documentation&gt;
+      &lt;wsdl:input message="awf:deleteWorkflow"&gt;
+    &lt;/wsdl:input&gt;
+    &lt;/wsdl:operation&gt;
+  &lt;/wsdl:portType&gt;
+  &lt;wsdl:binding name="AbstractWorkflowServicePort" type="awf:AbstractWorkflowServicePort"&gt;
+    &lt;soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/&gt;
+    &lt;wsdl:operation name="login"&gt;
+      &lt;soap:operation soapAction="" style="document"/&gt;
+      &lt;wsdl:input&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:input&gt;
+      &lt;wsdl:output&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault"&gt;
+        &lt;soap:fault name="InternalServerFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault"&gt;
+        &lt;soap:fault name="AuthorizationFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault"&gt;
+        &lt;soap:fault name="InvalidArgumentFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="logout"&gt;
+      &lt;soap:operation soapAction="" style="document"/&gt;
+      &lt;wsdl:input&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:input&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="getSupportedPrograms"&gt;
+      &lt;soap:operation soapAction="" style="document"/&gt;
+      &lt;wsdl:input&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:input&gt;
+      &lt;wsdl:output&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault"&gt;
+        &lt;soap:fault name="InternalServerFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault"&gt;
+        &lt;soap:fault name="AuthorizationFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault"&gt;
+        &lt;soap:fault name="InvalidArgumentFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="submitWorkflow"&gt;
+      &lt;soap:operation soapAction="" style="document"/&gt;
+      &lt;wsdl:input&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:input&gt;
+      &lt;wsdl:output&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault"&gt;
+        &lt;soap:fault name="InternalServerFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="DataSizeLimitFault"&gt;
+        &lt;soap:fault name="DataSizeLimitFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault"&gt;
+        &lt;soap:fault name="AuthorizationFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="ParseFault"&gt;
+        &lt;soap:fault name="ParseFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="WorkflowValidationFault"&gt;
+        &lt;soap:fault name="WorkflowValidationFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault"&gt;
+        &lt;soap:fault name="InvalidArgumentFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="resubmitWorkflow"&gt;
+      &lt;soap:operation soapAction="" style="document"/&gt;
+      &lt;wsdl:input&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:input&gt;
+      &lt;wsdl:output&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault"&gt;
+        &lt;soap:fault name="InternalServerFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="DataSizeLimitFault"&gt;
+        &lt;soap:fault name="DataSizeLimitFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault"&gt;
+        &lt;soap:fault name="AuthorizationFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault"&gt;
+        &lt;soap:fault name="InvalidArgumentFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="getAllWorkflows"&gt;
+      &lt;soap:operation soapAction="" style="document"/&gt;
+      &lt;wsdl:input&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:input&gt;
+      &lt;wsdl:output&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault"&gt;
+        &lt;soap:fault name="InternalServerFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault"&gt;
+        &lt;soap:fault name="AuthorizationFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault"&gt;
+        &lt;soap:fault name="InvalidArgumentFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="getWorkflowStatus"&gt;
+      &lt;soap:operation soapAction="" style="document"/&gt;
+      &lt;wsdl:input&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:input&gt;
+      &lt;wsdl:output&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault"&gt;
+        &lt;soap:fault name="InternalServerFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="ItemNotFoundFault"&gt;
+        &lt;soap:fault name="ItemNotFoundFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault"&gt;
+        &lt;soap:fault name="AuthorizationFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault"&gt;
+        &lt;soap:fault name="InvalidArgumentFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="getActorStatus"&gt;
+      &lt;soap:operation soapAction="" style="document"/&gt;
+      &lt;wsdl:input&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:input&gt;
+      &lt;wsdl:output&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault"&gt;
+        &lt;soap:fault name="InternalServerFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="ItemNotFoundFault"&gt;
+        &lt;soap:fault name="ItemNotFoundFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault"&gt;
+        &lt;soap:fault name="AuthorizationFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault"&gt;
+        &lt;soap:fault name="InvalidArgumentFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="getActorResult"&gt;
+      &lt;soap:operation soapAction="" style="document"/&gt;
+      &lt;wsdl:input&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:input&gt;
+      &lt;wsdl:output&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:output&gt;
+      &lt;wsdl:fault name="InternalServerFault"&gt;
+        &lt;soap:fault name="InternalServerFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="ItemNotFoundFault"&gt;
+        &lt;soap:fault name="ItemNotFoundFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="AuthorizationFault"&gt;
+        &lt;soap:fault name="AuthorizationFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidStatusFault"&gt;
+        &lt;soap:fault name="InvalidStatusFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+      &lt;wsdl:fault name="InvalidArgumentFault"&gt;
+        &lt;soap:fault name="InvalidArgumentFault" use="literal"/&gt;
+      &lt;/wsdl:fault&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="stopWorkflow"&gt;
+      &lt;soap:operation soapAction="" style="document"/&gt;
+      &lt;wsdl:input&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:input&gt;
+    &lt;/wsdl:operation&gt;
+    &lt;wsdl:operation name="deleteWorkflow"&gt;
+      &lt;soap:operation soapAction="" style="document"/&gt;
+      &lt;wsdl:input&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:input&gt;
+    &lt;/wsdl:operation&gt;
+  &lt;/wsdl:binding&gt;
+  &lt;wsdl:service name="AbstractWorkflowService"&gt;
+    &lt;wsdl:port name="AbstractWorkflowServicePort" binding="awf:AbstractWorkflowServicePort"&gt;
+      &lt;soap:address location="http://localhost:8080/axis2/services/awf"/&gt;
+    &lt;/wsdl:port&gt;
+  &lt;/wsdl:service&gt;
+&lt;/wsdl:definitions&gt;
+</pre>

@@ -1,5 +1,5 @@
 
-package edu.ufl.flmnh.db;
+<pre class="brush: java">package edu.ufl.flmnh.db;
 
 import java.util.UUID;
 import java.util.Date;
@@ -39,4 +39,4 @@ public class Test {
 		//session.close();
 	}
 }
-
+</pre>

@@ -1,5 +1,5 @@
 
- 
+<pre class="brush: plain"> 
 /*
  * Name: wfcli.c
  * Version: 0.1
@@ -82,16 +82,16 @@
  *		  By enforcing the above communication protocol it is hoped that this 
  *		program work smoothly with the master daemon.
  */
-#include <limits.h>
-#include <stdlib.h>
-#include <stdio.h>
-#include <unistd.h>
-#include <ctype.h>
-#include <fcntl.h>
-#include <string.h>
-#include <errno.h>
-#include <signal.h>
-#include <sys/stat.h>
+#include &lt;limits.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;ctype.h&gt;
+#include &lt;fcntl.h&gt;
+#include &lt;string.h&gt;
+#include &lt;errno.h&gt;
+#include &lt;signal.h&gt;
+#include &lt;sys/stat.h&gt;
 
 #include "wf.h"
 
@@ -124,7 +124,7 @@ main(int argc , char *argv[])
 	while( (c = getopt(argc , argv , "w:a:")) != -1 ) {
 		switch(c) {
 			case 'w' :
-				sscanf(optarg , "%ld" , &wf_id);
+				sscanf(optarg , "%ld" , &amp;wf_id);
 				break;
 			case 'a' :
 				actor_name = optarg;
@@ -144,7 +144,7 @@ main(int argc , char *argv[])
 		}
 	}
 
-	if( wf_id <= 0 ) {
+	if( wf_id &lt;= 0 ) {
 		fprintf(stderr , "Can't read workflow id.\n");
 		exit(1);
 	}
@@ -156,19 +156,19 @@ main(int argc , char *argv[])
 	}
 
 	/* Install signal handlers. */
-	memset(&sa1 , 0 , sizeof(struct sigaction));
-	memset(&sa2 , 0 , sizeof(struct sigaction));
+	memset(&amp;sa1 , 0 , sizeof(struct sigaction));
+	memset(&amp;sa2 , 0 , sizeof(struct sigaction));
 	sa1.sa_handler = sig_pipe;
-	sigemptyset(&sa1.sa_mask);
+	sigemptyset(&amp;sa1.sa_mask);
 	sa1.sa_flags = 0;
-	if( sigaction(SIGPIPE , &sa1 , NULL) == -1 ) {
+	if( sigaction(SIGPIPE , &amp;sa1 , NULL) == -1 ) {
 		fprintf(stderr , "Can't install signal handler for SIGPIPE.\n");
 		exit(1);
 	}
 	sa2.sa_handler = sig_term;
-	sigemptyset(&sa2.sa_mask);
+	sigemptyset(&amp;sa2.sa_mask);
 	sa2.sa_flags = 0;
-	if( sigaction(SIGTERM , &sa2 , NULL) == -1 ) {
+	if( sigaction(SIGTERM , &amp;sa2 , NULL) == -1 ) {
 		fprintf(stderr , "Can't install signal handler for SIGTERM.\n");
 		exit(1);
 	}
@@ -177,7 +177,7 @@ main(int argc , char *argv[])
 	/* Try delete it first. */
 	unlink(client_pipe);
 	/* Create the client named pipe. */
-	while( mkfifo(client_pipe , S_IRWXU) == -1 && retry-- > 0) {
+	while( mkfifo(client_pipe , S_IRWXU) == -1 &amp;&amp; retry-- &gt; 0) {
 		if( errno == EEXIST ) {
 			/* If a directory entry with the same name still
 			   exists, try delete it again. */
@@ -214,8 +214,8 @@ main(int argc , char *argv[])
 	 * in between the call to mkfifo and open, deleted and recreated the client
 	 * named pipe file, we may open it as a regular file. 
 	 */
-	if( fstat(client_pipe_fd , &client_stat) == -1 ||
-	    fstat(master_pipe_fd , &master_stat) == -1 ) {
+	if( fstat(client_pipe_fd , &amp;client_stat) == -1 ||
+	    fstat(master_pipe_fd , &amp;master_stat) == -1 ) {
 		fprintf(stderr , "Can't stat.\n");
 		exit(1);
 	} else {
@@ -286,7 +286,7 @@ main(int argc , char *argv[])
 	notify_master = 0;
 
 	pipe_buf[n] = '\0';
-	sscanf(pipe_buf , "%c" , &response);
+	sscanf(pipe_buf , "%c" , &amp;response);
 	switch(response) {
 		case REQUEST_SUCCEED : 
 			exit(0);
@@ -373,15 +373,15 @@ fprintf(stderr , "exit handler called, named pipe file %s deleted.\n" , client_p
 		 * we will get a SIGPIPE when we write to the well-known pipe. 
 		 * It does no harm, but it is better to deal with it.
 		 */
-		memset(&sa , 0 , sizeof(struct sigaction));
+		memset(&amp;sa , 0 , sizeof(struct sigaction));
 		sa.sa_handler = SIG_IGN;
-		sigemptyset(&sa.sa_mask);
+		sigemptyset(&amp;sa.sa_mask);
 		sa.sa_flags = 0;
-		sigaction(SIGPIPE , &sa , NULL);
+		sigaction(SIGPIPE , &amp;sa , NULL);
 
 		write(master_pipe_fd , client_pipe , strlen(client_pipe));
 	}
 
 	/* The operating system will take care of closing all opened fds. */
 }
-
+</pre>

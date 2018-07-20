@@ -1,5 +1,5 @@
 
-/*
+<pre class="brush: plain">/*
  * Name: wfmgd2.c
  * Version: 0.1
  * Author: Haijun Zhu
@@ -44,19 +44,19 @@
  *				   servers and other means of high performance computing.
  *
  */
-#include <syslog.h>
-#include <fcntl.h>
-#include <stdio.h>
-#include <unistd.h>
-#include <stdlib.h>
-#include <string.h>
-#include <errno.h>
-#include <signal.h>
-#include <pthread.h>
-#include <sys/stat.h>
-#include <limits.h>
-#include <getopt.h>
-#include <arpa/inet.h>
+#include &lt;syslog.h&gt;
+#include &lt;fcntl.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;errno.h&gt;
+#include &lt;signal.h&gt;
+#include &lt;pthread.h&gt;
+#include &lt;sys/stat.h&gt;
+#include &lt;limits.h&gt;
+#include &lt;getopt.h&gt;
+#include &lt;arpa/inet.h&gt;
 
 #include "libpq-fe.h"
 #include "wf.h"
@@ -238,7 +238,7 @@ main(int argc , char *argv[])
 		fl.l_whence = SEEK_SET;
 		fl.l_len    = 0;
 
-		if( fcntl(fd , F_SETLK , &fl) == -1 ) {
+		if( fcntl(fd , F_SETLK , &amp;fl) == -1 ) {
 			if ( errno == EACCES || errno == EAGAIN )
 				syslog(LOG_ERR , "Another instance of %s is already running." , cmd);
 			else
@@ -255,14 +255,14 @@ syslog(LOG_ERR , "In main thread, write lock successfully grabbed.");
 		write(fd , buf , strlen(buf)+1);
 	}
 
-	sigfillset(&all_mask);
-	sigemptyset(&waiting_sig);
-	sigaddset(&waiting_sig , SIGTERM);
-	sigaddset(&waiting_sig , SIGPIPE);
-	sigaddset(&waiting_sig , SIGCHLD);
+	sigfillset(&amp;all_mask);
+	sigemptyset(&amp;waiting_sig);
+	sigaddset(&amp;waiting_sig , SIGTERM);
+	sigaddset(&amp;waiting_sig , SIGPIPE);
+	sigaddset(&amp;waiting_sig , SIGCHLD);
 
 	/* Block all signals in the main thread and db thread. */
-	if( pthread_sigmask(SIG_BLOCK , &all_mask , &old_sig_set) != 0 ) {
+	if( pthread_sigmask(SIG_BLOCK , &amp;all_mask , &amp;old_sig_set) != 0 ) {
 		syslog(LOG_ERR , "Can't block signals");
 		exit(1);
 	}
@@ -274,9 +274,9 @@ syslog(LOG_ERR , "In main thread, write lock successfully grabbed.");
 	 * child changes.
 	 */
 	sa.sa_handler = sig_chld_handler;
-	sigemptyset(&sa.sa_mask);
+	sigemptyset(&amp;sa.sa_mask);
 	sa.sa_flags = 0;
-	if( sigaction(SIGCHLD , &sa , &old_sig_chld_act) != 0 ) {
+	if( sigaction(SIGCHLD , &amp;sa , &amp;old_sig_chld_act) != 0 ) {
 		syslog(LOG_ERR , "Can't install signal handler for SIGCHLD");
 		exit(1);
 	}
@@ -289,19 +289,19 @@ syslog(LOG_ERR , "In main thread, write lock successfully grabbed.");
 	 * in Mac. So when exiting the program pthread_exit is called in the main thread but 
 	 * pthread_join is NOT called.
 	 */
-	if( pthread_attr_init(&attr) != 0 ||
-	    pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_JOINABLE) != 0 ) {
+	if( pthread_attr_init(&amp;attr) != 0 ||
+	    pthread_attr_setdetachstate(&amp;attr, PTHREAD_CREATE_JOINABLE) != 0 ) {
 		syslog(LOG_ERR , "Can't initialize thread attribute");
 		exit(1);
 	}
 
 	/* Set up signal processing in one thread and database accessing in another thread. */
-	if( pthread_create(&sig_tid , &attr , sig_thr_fn , NULL) != 0 ||
-	    pthread_create(&db_tid , &attr , db_thr_fn , NULL) != 0 ) {
+	if( pthread_create(&amp;sig_tid , &amp;attr , sig_thr_fn , NULL) != 0 ||
+	    pthread_create(&amp;db_tid , &amp;attr , db_thr_fn , NULL) != 0 ) {
 		syslog(LOG_ERR , "Can't create thread");
 		exit(1);
 	} else {
-		pthread_attr_destroy(&attr);
+		pthread_attr_destroy(&amp;attr);
 	}
 
 	main_tid = pthread_self();
@@ -341,7 +341,7 @@ syslog(LOG_ERR , "In main thread, write lock successfully grabbed.");
 		syslog(LOG_ERR , "Can't open the well-known named pipe");
 		exit_nicely(1);
 	}
-	if( fstat(master_fd , &master_stat) != 0 ) {
+	if( fstat(master_fd , &amp;master_stat) != 0 ) {
 		syslog(LOG_ERR , "fstat on the opened well-known named pipe failed");
 		exit_nicely(1);
 	}
@@ -356,7 +356,7 @@ syslog(LOG_ERR , "In main thread, write lock successfully grabbed.");
 	 * no need to verify whether it is caused by a signal and restart. 
 	 */
 	while( (n = read(master_fd , in_message_buf , PIPE_BUF)) != -1 ) {
-		if( n > 0 ) {	
+		if( n &gt; 0 ) {	
 			/* Null-terminate the incoming message. */
 			in_message_buf[n] = '\0';
 
@@ -405,16 +405,16 @@ make_daemon(const char *cmd)
 	old_mask = umask(0);
 
 	/* Get maximum number of file descriptors. */
-	if( getrlimit(RLIMIT_NOFILE , &rl) < 0 ) {
+	if( getrlimit(RLIMIT_NOFILE , &amp;rl) &lt; 0 ) {
 		fprintf(stderr , "%s: can't get file limit" , cmd);
 		exit(1);
 	}
 
 	/* Become a session leader to lose controlling terminal. */
-	if( (pid = fork()) < 0 ) {
+	if( (pid = fork()) &lt; 0 ) {
 		fprintf(stderr , "%s: can't fork" , cmd);
 		exit(1);
-	} else if ( pid > 0 ) {
+	} else if ( pid &gt; 0 ) {
 		exit(0);
 	}
 
@@ -424,7 +424,7 @@ make_daemon(const char *cmd)
 	openlog(cmd , LOG_CONS|LOG_NOWAIT|LOG_ODELAY , LOG_DAEMON);
 
 	/* Change working directory to root. */
-	if( chdir("/") < 0 ) {
+	if( chdir("/") &lt; 0 ) {
 		fprintf(stderr , "Can't change directory to root");
 		exit(1);
 	}
@@ -432,7 +432,7 @@ make_daemon(const char *cmd)
 	/* Close all possibly opened file descriptors. */
 	if( rl.rlim_max == RLIM_INFINITY )
 		rl.rlim_max = 1024;
-	for( i = 0 ; i < rl.rlim_max ; i++ )
+	for( i = 0 ; i &lt; rl.rlim_max ; i++ )
 		close(i);
 
 	/* Attach file descriptors 0, 1, 2 to /dev/null. */
@@ -453,17 +453,17 @@ prog_init()
 	if( (pp = calloc(1 , sizeof(prog))) == NULL )
 		return NULL;
 
-	pp->destroy_after_use = 0;
+	pp-&gt;destroy_after_use = 0;
 	return pp;
 }
 
 static void
 prog_destroy(prog *pp)
 {
-	free(pp->client_pipe);
-	free(pp->actor_name);
-	free(pp->working_dir);
-	free(pp->cmd);
+	free(pp-&gt;client_pipe);
+	free(pp-&gt;actor_name);
+	free(pp-&gt;working_dir);
+	free(pp-&gt;cmd);
 	free(pp);
 }
 
@@ -492,18 +492,18 @@ do_message(const char* mg)
 	char actor_name[PIPE_BUF];
 
 	len = strlen(mg);
-	for(i = 0 ; i < len && mg[i] != ' ' ; i++)
+	for(i = 0 ; i &lt; len &amp;&amp; mg[i] != ' ' ; i++)
 		client_pipe[i] = mg[i];
 	client_pipe[i] = '\0';
 
 	if( i == len ) { /* Only a named pipe is sent. */
 		stop_program(client_pipe);
 	} else {
-		for(sw = ++i ; i < len && mg[i] != ' ' ; i++)
+		for(sw = ++i ; i &lt; len &amp;&amp; mg[i] != ' ' ; i++)
 			wf_id[i - sw] = mg[i];
 		wf_id[i - sw] = '\0';
 
-		for(sa = ++i ; i < len && mg[i] != ' ' ; i++)
+		for(sa = ++i ; i &lt; len &amp;&amp; mg[i] != ' ' ; i++)
 			actor_name[i - sa] = mg[i];
 		actor_name[i - sa] = '\0';
 
@@ -538,38 +538,38 @@ syslog(LOG_ERR , "The program corresponding to pipe %s will be stopped" , client
 	 * this program from the pending list and add it to the running list between the
 	 * two searches (the reverse direction is impossible).
 	 */
-	pthread_mutex_lock(&pending_prog_lock);
-	list_for_each_entry(pp , &pending_prog_list , lh) {
-		if( strcmp(pp->client_pipe , client_pipe) == 0 ) {
+	pthread_mutex_lock(&amp;pending_prog_lock);
+	list_for_each_entry(pp , &amp;pending_prog_list , lh) {
+		if( strcmp(pp-&gt;client_pipe , client_pipe) == 0 ) {
 
 #ifdef DEBUG
 syslog(LOG_ERR , 
 	   "Try to stop a pending program with workflow id %ld, actor name %s and ssh pid %ld" , 
-	   pp->wf_id ,
-	   pp->actor_name ,
-	   pp->ssh_pid);
+	   pp-&gt;wf_id ,
+	   pp-&gt;actor_name ,
+	   pp-&gt;ssh_pid);
 #endif
 
-			list_del(&pp->lh);
-			pp->status = ACTOR_STOPPED;
+			list_del(&amp;pp-&gt;lh);
+			pp-&gt;status = ACTOR_STOPPED;
 			/* Two locks hold. Be careful to check DEADLOCK! */
 			run_task(db_update_actor_status , 
 					 pp ,
 					 NULL ,
 					 MUST_RUN_WHEN_EXIT , 
 					 NO_SYNC);
-			pthread_mutex_unlock(&pending_prog_lock);
+			pthread_mutex_unlock(&amp;pending_prog_lock);
 			/* Make sure the client will quit. */
 			notify_client(client_pipe , REQUEST_STOPPED);
 			prog_destroy(pp);
 			return;
 		}
 	}
-	pthread_mutex_unlock(&pending_prog_lock);
+	pthread_mutex_unlock(&amp;pending_prog_lock);
 
-	pthread_mutex_lock(&running_prog_lock);
-	list_for_each_entry(pp , &running_prog_list , lh) {
-		if( strcmp(pp->client_pipe , client_pipe) == 0 ) {
+	pthread_mutex_lock(&amp;running_prog_lock);
+	list_for_each_entry(pp , &amp;running_prog_list , lh) {
+		if( strcmp(pp-&gt;client_pipe , client_pipe) == 0 ) {
 			/* 
 			 * Killing the ssh client process will cause the program running on 
 			 * the ssh server to exit and the signal thread to receive a SIGCHLD. 
@@ -577,12 +577,12 @@ syslog(LOG_ERR ,
 			 * program from the running program list and destroy it, updating the database, 
 			 * and notifying the waiting client.
 			 */
-			kill(pp->ssh_pid , SIGTERM);
-			pthread_mutex_unlock(&running_prog_lock);
+			kill(pp-&gt;ssh_pid , SIGTERM);
+			pthread_mutex_unlock(&amp;running_prog_lock);
 			return;
 		}
 	}
-	pthread_mutex_unlock(&running_prog_lock);
+	pthread_mutex_unlock(&amp;running_prog_lock);
 
 	/* 
 	 * It is possible that we can't find the program in both lists. For example, when we
@@ -609,19 +609,19 @@ start_program(const char *client_pipe ,
 	int  *actor_found = NULL;
 
 	if( (pp = prog_init()) == NULL || 
-	    (pp->actor_name = malloc(strlen(actor_name) + 1)) == NULL ||
-		(pp->client_pipe = malloc(strlen(client_pipe) + 1)) == NULL ) {
+	    (pp-&gt;actor_name = malloc(strlen(actor_name) + 1)) == NULL ||
+		(pp-&gt;client_pipe = malloc(strlen(client_pipe) + 1)) == NULL ) {
 		syslog(LOG_ERR , "malloc failed when trying to start a program");
 		exit_nicely(1);
 	}
 
-	pp->wf_id = atol(wf_id);
-	strcpy(pp->actor_name , actor_name);
-	strcpy(pp->client_pipe , client_pipe);
+	pp-&gt;wf_id = atol(wf_id);
+	strcpy(pp-&gt;actor_name , actor_name);
+	strcpy(pp-&gt;client_pipe , client_pipe);
 
 	run_task(db_find_actor , 
 			 pp , 
-			 (void**)&actor_found , 
+			 (void**)&amp;actor_found , 
 			 CAN_CANCEL_WHEN_EXIT , 
 			 SYNC);
 
@@ -630,13 +630,13 @@ start_program(const char *client_pipe ,
 	 * id and actor name must exist and its status must be ACTOR_NOT_STARTED.
 	 */
 	if( actor_found ) {
-		if(pp->status != ACTOR_NOT_STARTED) {
+		if(pp-&gt;status != ACTOR_NOT_STARTED) {
 			notify_client(client_pipe , REQUEST_ILLEGAL_ACTOR_STATUS);
 			syslog(LOG_ERR , 
 				   "Actor with workflow id %ld, name %s cannot be started " \
 				   "because it is in a status other than not-started" ,
-				   pp->wf_id , 
-				   pp->actor_name);
+				   pp-&gt;wf_id , 
+				   pp-&gt;actor_name);
 			prog_destroy(pp);
 		} else {
 			/* Return value is ignored. We don't care if it is pending or running. */
@@ -647,9 +647,9 @@ start_program(const char *client_pipe ,
 		syslog(LOG_ERR , 
 			   "Actor with workflow id %ld, name %s cannot be found, " \
 			   "which is associated with client pipe %s" , 
-			   pp->wf_id , 
-			   pp->actor_name , 
-			   pp->client_pipe);
+			   pp-&gt;wf_id , 
+			   pp-&gt;actor_name , 
+			   pp-&gt;client_pipe);
 		prog_destroy(pp);
 	}
 }
@@ -681,23 +681,23 @@ run_prog_with_ssh(prog *pp , int add_to_tail)
 	char            *sh_cmd_buf;
 	char            *env[2];
 
-	pthread_mutex_lock(&avail_cpu_lock);
-	if( pp->ncpu <= num_available_cpus ) {
-		num_available_cpus -= pp->ncpu;
+	pthread_mutex_lock(&amp;avail_cpu_lock);
+	if( pp-&gt;ncpu &lt;= num_available_cpus ) {
+		num_available_cpus -= pp-&gt;ncpu;
 
 #ifdef DEBUG
 syslog(LOG_ERR , 
 	   "In run_prog_with_ssh: %d cpu(s) are allocated to the prog corresponding to workflow %ld and actor %s. " \
 	   "Now the system has %d cpu(s) available" , 
-		pp->ncpu , 
-		pp->wf_id , 
-	    pp->actor_name ,
+		pp-&gt;ncpu , 
+		pp-&gt;wf_id , 
+	    pp-&gt;actor_name ,
 		num_available_cpus);
 #endif
 
 	} else
 		has_enough_cpu = 0;
-	pthread_mutex_unlock(&avail_cpu_lock);
+	pthread_mutex_unlock(&amp;avail_cpu_lock);
 
 	if(has_enough_cpu) {
 		/* 
@@ -726,25 +726,25 @@ syslog(LOG_ERR ,
 		 * to it and usually (unless the program explicitly ignores or catches this signal and returns,
 		 * something that a scientific program rarely does) terminates it.
 		 */
-		if( (sh_cmd_buf = alloca(strlen(pp->cmd) + 128)) == NULL ||      /* Allocate memory from the stack, */
-			(env_buf = alloca(strlen(pp->working_dir) + 32)) == NULL ) { /* thus freeing it isn't needed. */
+		if( (sh_cmd_buf = alloca(strlen(pp-&gt;cmd) + 128)) == NULL ||      /* Allocate memory from the stack, */
+			(env_buf = alloca(strlen(pp-&gt;working_dir) + 32)) == NULL ) { /* thus freeing it isn't needed. */
 			 syslog(LOG_ERR , "alloca failed");
-			 notify_client(pp->client_pipe , REQUEST_MASTER_QUIT);
+			 notify_client(pp-&gt;client_pipe , REQUEST_MASTER_QUIT);
 			 exit_nicely(1); 
 		}
 		snprintf(sh_cmd_buf ,
-				 strlen(pp->cmd) + 128 , 
+				 strlen(pp-&gt;cmd) + 128 , 
 				 "ssh -t -t -i /Users/Haijun/.ssh/id_rsa_hpc username@machinename \"%s\"" , 
-				 pp->cmd);
+				 pp-&gt;cmd);
 		snprintf(env_buf , 
-				 strlen(pp->working_dir) + 32 , 
+				 strlen(pp-&gt;working_dir) + 32 , 
 				 "WORKING_DIR=%s" , 
-				 pp->working_dir);
+				 pp-&gt;working_dir);
 		env[0] = env_buf;
 		env[1] = NULL;
-		if( (ssh_pid = fork()) < 0 ) {
+		if( (ssh_pid = fork()) &lt; 0 ) {
 			syslog(LOG_ERR , "Can't fork");
-			notify_client(pp->client_pipe , REQUEST_MASTER_QUIT);
+			notify_client(pp-&gt;client_pipe , REQUEST_MASTER_QUIT);
 			exit_nicely(1);
 		} else if( ssh_pid == 0 ) { /* child */
 			/* Let the parent run first. */
@@ -752,11 +752,11 @@ syslog(LOG_ERR ,
 
 			/* Restore the old file creation mask, signal mask and signal handler for SIGCHLD. */
 			umask(old_mask);
-			if( pthread_sigmask(SIG_SETMASK , &old_sig_set , NULL) != 0 ) {
+			if( pthread_sigmask(SIG_SETMASK , &amp;old_sig_set , NULL) != 0 ) {
 				syslog(LOG_ERR , "Can't restore signal mask in child process");
 				_exit(127);
 			}
-			if( sigaction(SIGCHLD , &old_sig_chld_act , NULL) != 0 ) {
+			if( sigaction(SIGCHLD , &amp;old_sig_chld_act , NULL) != 0 ) {
 				syslog(LOG_ERR , "Can't restore signal action for SIGCHLD in child process");
 				_exit(127);
 			}
@@ -776,8 +776,8 @@ syslog(LOG_ERR ,
 	   "to run, its working directory is %s" ,
 	   getpid() , 
 	   sh_cmd_buf , 
-	   pp->ncpu ,
-	   pp->working_dir);
+	   pp-&gt;ncpu ,
+	   pp-&gt;working_dir);
 #endif
 
 			execle("/bin/sh" , "sh" , "-c" , sh_cmd_buf , (char*)0 , env);
@@ -794,27 +794,27 @@ syslog(LOG_ERR ,
 			 * db updating task and the program's status will be changed to finished or failed, then 
 			 * back to running.
 			 */
-			pp->ssh_pid = ssh_pid;
-			pp->status = ACTOR_RUNNING;
-			pthread_mutex_lock(&running_prog_lock);
-			list_add_tail(&pp->lh , &running_prog_list);
+			pp-&gt;ssh_pid = ssh_pid;
+			pp-&gt;status = ACTOR_RUNNING;
+			pthread_mutex_lock(&amp;running_prog_lock);
+			list_add_tail(&amp;pp-&gt;lh , &amp;running_prog_list);
 			run_task(db_update_actor_status , 
 					 pp , 
 					 NULL , 
 					 MUST_RUN_WHEN_EXIT , 
 					 NO_SYNC);
-			pthread_mutex_unlock(&running_prog_lock);
+			pthread_mutex_unlock(&amp;running_prog_lock);
 			/* Let the child run. */
 			TELL_CHILD(ssh_pid);
 			return(1);
 		}
 	} else {
-		pp->status = ACTOR_PENDING;
-		pthread_mutex_lock(&pending_prog_lock);
+		pp-&gt;status = ACTOR_PENDING;
+		pthread_mutex_lock(&amp;pending_prog_lock);
 		if(add_to_tail)
-			list_add_tail(&pp->lh , &pending_prog_list);
+			list_add_tail(&amp;pp-&gt;lh , &amp;pending_prog_list);
 		else
-			list_add(&pp->lh , &pending_prog_list);
+			list_add(&amp;pp-&gt;lh , &amp;pending_prog_list);
 
 		/* 
 		 * Updating db MUST be done with the pending_prog_lock still being hold. 
@@ -831,14 +831,14 @@ syslog(LOG_ERR ,
 				 NULL , 
 				 CAN_CANCEL_WHEN_EXIT , 
 				 NO_SYNC);
-		pthread_mutex_unlock(&pending_prog_lock);
+		pthread_mutex_unlock(&amp;pending_prog_lock);
 
 #ifdef DEBUG
 syslog(LOG_ERR , 
 	   "In run_prog_with_ssh: the program corresponding to workflow %ld and actor %s " \
 	   "is put to the pending list" ,
-	   pp->wf_id , 
-	   pp->actor_name);
+	   pp-&gt;wf_id , 
+	   pp-&gt;actor_name);
 #endif
 
 		return(0);
@@ -871,14 +871,14 @@ notify_client(const char* client_pipe , char status)
 		return 0;
 	}
 
-	if( fstat(client_pipe_fd , &c_stat) == -1 || !S_ISFIFO(c_stat.st_mode))
+	if( fstat(client_pipe_fd , &amp;c_stat) == -1 || !S_ISFIFO(c_stat.st_mode))
 		return 0;
 
 	/*
 	 * A SIGPIPE will be generated here if the client closes the reading end of the named pipe 
 	 * between the open and this write. We just ignore it.
 	 */
-	write(client_pipe_fd , &status , sizeof(char));
+	write(client_pipe_fd , &amp;status , sizeof(char));
 	/* 
 	 * The client will get notified only once, so close its named pipe fd (which causes the 
 	 * next read on the opened named pipe in the client side return an end-of-file) doesn't hassle
@@ -906,8 +906,8 @@ db_find_actor(void *param , void **result)
 	/* The actor name is treated as an out-of-line parameter. */
 	sprintf(sql , 
 			"SELECT * FROM actors WHERE workflow_id = %ld AND name = $1" , 
-			pp->wf_id);
-	paramValues[0] = pp->actor_name;
+			pp-&gt;wf_id);
+	paramValues[0] = pp-&gt;actor_name;
 
 	res = PQexecParams(conn , sql , 1 , NULL , paramValues , NULL , NULL , 1);
 	if( PQresultStatus(res) != PGRES_TUPLES_OK ) {
@@ -931,16 +931,16 @@ db_find_actor(void *param , void **result)
 			*result = (void*)NULL;
 		} else {
 			*result = (void*)1; /* Any non-null pointer is fine here. */
-			if( (pp->cmd = malloc(strlen(c_res) + 1)) == NULL || 
-			    (pp->working_dir = malloc(strlen(w_res) + 1)) == NULL ) {
+			if( (pp-&gt;cmd = malloc(strlen(c_res) + 1)) == NULL || 
+			    (pp-&gt;working_dir = malloc(strlen(w_res) + 1)) == NULL ) {
 				syslog(LOG_ERR , "malloc failed");
 				PQclear(res);
 				exit_nicely(1);
 			}
-			strcpy(pp->cmd , c_res);
-			strcpy(pp->working_dir , w_res);
-			pp->ncpu = ntohl(*((uint32_t*)n_res));
-			pp->status = ntohl(*((uint32_t*)s_res));
+			strcpy(pp-&gt;cmd , c_res);
+			strcpy(pp-&gt;working_dir , w_res);
+			pp-&gt;ncpu = ntohl(*((uint32_t*)n_res));
+			pp-&gt;status = ntohl(*((uint32_t*)s_res));
 		}
 	}
 	PQclear(res);
@@ -962,9 +962,9 @@ db_update_actor_status(void *param , void **result)
 	/* Only the actor name is treated as out-of-line parameter. */
 	sprintf(sql , 
 			"UPDATE actors SET status = %d WHERE workflow_id = %ld AND name = $1" , 
-			pp->status , 
-			pp->wf_id);
-	paramValues[0] = pp->actor_name;
+			pp-&gt;status , 
+			pp-&gt;wf_id);
+	paramValues[0] = pp-&gt;actor_name;
 
 	res = PQexecParams(conn , sql , 1 , NULL , paramValues , NULL , NULL , 1);
 	if( PQresultStatus(res) != PGRES_COMMAND_OK ) {
@@ -979,7 +979,7 @@ db_update_actor_status(void *param , void **result)
 	 * is updated to any status other than pending and running, there is no need to keep the corresponding 
 	 * used prog structure in memory.
 	 */
-	if(pp->destroy_after_use) prog_destroy(pp);
+	if(pp-&gt;destroy_after_use) prog_destroy(pp);
 }
 
 /*
@@ -1028,14 +1028,14 @@ exit_nicely(int status)
 	 * appropriate, predefined order. Unfortunately, I didn't do this in the first place.
 	 */
 	if( me_tid == main_tid ) {
-		pthread_mutex_lock(&main_exit_lock);
+		pthread_mutex_lock(&amp;main_exit_lock);
 		main_exit_flag = 1;
-		pthread_mutex_unlock(&main_exit_lock);
+		pthread_mutex_unlock(&amp;main_exit_lock);
 		/* 
 		 * If the exit procedure is initiated by a thread other than the main thread, 
 		 * it is now blocked waiting for the main thread to set this flag. 
 		 */
-		pthread_cond_signal(&main_exit_ready);
+		pthread_cond_signal(&amp;main_exit_ready);
 
 #ifdef DEBUG
 syslog(LOG_ERR , "In exit_nicely: main thread is ready to exit");
@@ -1044,7 +1044,7 @@ syslog(LOG_ERR , "In exit_nicely: main thread is ready to exit");
 	}
 
 	/* Try to grab the exit lock and set the exit flag. */
-	if( pthread_mutex_trylock(&exit_lock) != 0 ) {
+	if( pthread_mutex_trylock(&amp;exit_lock) != 0 ) {
 		/* 
 		 * Another thread is calling this function, so we just take care of 
 		 * ourselves and that thread (or another thread that changed the value of 
@@ -1055,11 +1055,11 @@ syslog(LOG_ERR , "In exit_nicely: main thread is ready to exit");
 		/* Here we get the exit lock so it is safe to test and set the exit flag. */
 		if( exit_flag != 0 ) { 
 			/* Terminating already in progress by another thread. */
-			pthread_mutex_unlock(&exit_lock);
+			pthread_mutex_unlock(&amp;exit_lock);
 			pthread_exit((void*)status);
 		} else {
 			exit_flag = 1;
-			pthread_mutex_unlock(&exit_lock);
+			pthread_mutex_unlock(&amp;exit_lock);
 		}
 	}
 
@@ -1081,7 +1081,7 @@ syslog(LOG_ERR , "In exit_nicely: main thread is ready to exit");
 		 * Seems the main thread can't be joined in Mac? Otherwise our life
 		 * will be a lot easier. This is weird (I have done a simple test 
 		 * to let a thread join a main thread and get a bus error in Mac).
-		 pthread_join(main_tid , &main_ret); */
+		 pthread_join(main_tid , &amp;main_ret); */
 
 		/*
 		 * Wait for the main thread to finish its job, call this function, and 
@@ -1089,10 +1089,10 @@ syslog(LOG_ERR , "In exit_nicely: main thread is ready to exit");
 		 * the exit message so we must handle the main thread first before other threads 
 		 * can be killed.
 		 */
-		pthread_mutex_lock(&main_exit_lock);
+		pthread_mutex_lock(&amp;main_exit_lock);
 		while(main_exit_flag == 0)
-			pthread_cond_wait(&main_exit_ready , &main_exit_lock);
-		pthread_mutex_unlock(&main_exit_lock);
+			pthread_cond_wait(&amp;main_exit_ready , &amp;main_exit_lock);
+		pthread_mutex_unlock(&amp;main_exit_lock);
 
 #ifdef DEBUG
 syslog(LOG_ERR , "In exit_nicely: main thread exited upon receiving the exit message");
@@ -1101,7 +1101,7 @@ syslog(LOG_ERR , "In exit_nicely: main thread exited upon receiving the exit mes
 	}
 
 	/* Then create the exit thread to terminate all threads. */
-	if(pthread_create(&exit_tid , NULL , exit_thr_fn , (void*)status) != 0) {
+	if(pthread_create(&amp;exit_tid , NULL , exit_thr_fn , (void*)status) != 0) {
 		/* 
 		 * This is horrible, we can't create a new thread to do the cleanup. 
 		 * Awkwardly, we have to call _cleanup directly and exit. 
@@ -1143,15 +1143,15 @@ syslog(LOG_ERR , "In exit thread: entering exit thread");
 	 * will do no harm.
 	 */
 	pthread_kill(sig_tid , SIGTERM);
-	pthread_join(sig_tid , &sig_ret);
+	pthread_join(sig_tid , &amp;sig_ret);
 
 #ifdef DEBUG
 syslog(LOG_ERR , "In exit thread: signal thread exited and is joined");
 #endif
 
 	/* Waking up db thread. Since the exit flag is set, db thread will exit. */
-	pthread_cond_signal(&db_task_ready);
-	pthread_join(db_tid , &db_ret);
+	pthread_cond_signal(&amp;db_task_ready);
+	pthread_join(db_tid , &amp;db_ret);
 
 #ifdef DEBUG
 syslog(LOG_ERR , "In exit thread: db thread exited and is joined");
@@ -1198,14 +1198,14 @@ syslog(LOG_ERR , "In _cleanup: entering clean up function");
 	unlink(WFMGD_FIFO);
 
 	/* Execute all must_run tasks still in the db task list. */
-	list_for_each_entry(task , &db_task_list , lh) {
-		if(task->must_run)
-			(*task->fn)(task->param , task->result);
+	list_for_each_entry(task , &amp;db_task_list , lh) {
+		if(task-&gt;must_run)
+			(*task-&gt;fn)(task-&gt;param , task-&gt;result);
 	}
 
 	/* Shut down all waiting named pipes, including pending and running. */
-	list_for_each_entry(pp , &pending_prog_list , lh) {
-		notify_client(pp->client_pipe , REQUEST_MASTER_QUIT);
+	list_for_each_entry(pp , &amp;pending_prog_list , lh) {
+		notify_client(pp-&gt;client_pipe , REQUEST_MASTER_QUIT);
 	}
 	sprintf(sql_update , 
 			"UPDATE actors SET status = %d WHERE status = %d" , 
@@ -1219,12 +1219,12 @@ syslog(LOG_ERR , "In _cleanup: entering clean up function");
 	 * kill the ssh processes that are waiting for the running programs.
 	 */
 	sa.sa_handler = SIG_IGN;
-	sigemptyset(&sa.sa_mask);
+	sigemptyset(&amp;sa.sa_mask);
 	sa.sa_flags = 0;
-	sigaction(SIGCHLD , &sa , NULL);
-	list_for_each_entry(pp , &running_prog_list , lh) {
-		notify_client(pp->client_pipe , REQUEST_MASTER_QUIT);
-		kill(pp->ssh_pid , SIGTERM);
+	sigaction(SIGCHLD , &amp;sa , NULL);
+	list_for_each_entry(pp , &amp;running_prog_list , lh) {
+		notify_client(pp-&gt;client_pipe , REQUEST_MASTER_QUIT);
+		kill(pp-&gt;ssh_pid , SIGTERM);
 	}
 	sprintf(sql_update ,
 			"UPDATE actors SET status = %d WHERE status = %d" ,
@@ -1260,7 +1260,7 @@ sig_thr_fn(void *arg)
 	int signo;
 
 	while(1) {
-		if( sigwait(&waiting_sig , &signo) == 0 ) {
+		if( sigwait(&amp;waiting_sig , &amp;signo) == 0 ) {
 			switch(signo) {
 			case SIGTERM : 
 				exit_nicely(0);
@@ -1316,41 +1316,41 @@ do_sig_chld()
 	int   status , exit_status , req_status;
 
 	/* waitpid is used because we don't want to block. */
-	while( (ssh_pid = waitpid(-1 , &status , WNOHANG)) > 0 ) {
-		pthread_mutex_lock(&running_prog_lock);
+	while( (ssh_pid = waitpid(-1 , &amp;status , WNOHANG)) &gt; 0 ) {
+		pthread_mutex_lock(&amp;running_prog_lock);
 		/* 
 		 * We are doing a linear search to find the corresponding prog. In
 		 * the future if necessary we can use a data structure like a hash 
 		 * table or a search tree to fasten this search.
 		 */
-		list_for_each_entry(pp , &running_prog_list , lh) {
-			if( ssh_pid == pp->ssh_pid ) {
-				list_del(&pp->lh);
-				pthread_mutex_unlock(&running_prog_lock);
+		list_for_each_entry(pp , &amp;running_prog_list , lh) {
+			if( ssh_pid == pp-&gt;ssh_pid ) {
+				list_del(&amp;pp-&gt;lh);
+				pthread_mutex_unlock(&amp;running_prog_lock);
 				goto found;
 			}
 		}
-		pthread_mutex_unlock(&running_prog_lock);
+		pthread_mutex_unlock(&amp;running_prog_lock);
 
 		/* If we are here, the program must be buggy. */
 		syslog(LOG_ERR , 
 			   "Fatal error: can't find the program corresponding " \
 			   "to terminated child ssh process %ld" , 
-			   pp->ssh_pid);
+			   pp-&gt;ssh_pid);
 		exit_nicely(1);
 
 	found:
-		pthread_mutex_lock(&avail_cpu_lock);
-		num_available_cpus += pp->ncpu;
+		pthread_mutex_lock(&amp;avail_cpu_lock);
+		num_available_cpus += pp-&gt;ncpu;
 
 #ifdef DEBUG
 syslog(LOG_ERR ,  "In signal thread: a terminated program has released %d cpu(s) " \
 	   "and now the system have %d cpu(s) available" , 
-	   pp->ncpu , 
+	   pp-&gt;ncpu , 
 	   num_available_cpus);
 #endif
 
-		pthread_mutex_unlock(&avail_cpu_lock);
+		pthread_mutex_unlock(&amp;avail_cpu_lock);
 		if( WIFSIGNALED(status) ) {
 			/* 
 			 * We assume the ssh process is killed by a SIGTERM sent by us. If it is 
@@ -1358,26 +1358,26 @@ syslog(LOG_ERR ,  "In signal thread: a terminated program has released %d cpu(s)
 			 * might find that his actor is stopped even he hasn't asked to do so.
 			 */
 			req_status = REQUEST_STOPPED;
-			pp->status = ACTOR_STOPPED;
+			pp-&gt;status = ACTOR_STOPPED;
 		} else if( WIFEXITED(status) ) {
 			exit_status = WEXITSTATUS(status);
 			if(exit_status == 0) {
 				req_status = REQUEST_SUCCEED;
-				pp->status = ACTOR_FINISHED;
+				pp-&gt;status = ACTOR_FINISHED;
 			} else if(exit_status == 127) {
 				req_status = REQUEST_EXEC_FAILED;
-				pp->status = ACTOR_FAILED;
+				pp-&gt;status = ACTOR_FAILED;
 			} else {
 				req_status = REQUEST_FAILED;
-				pp->status = ACTOR_FAILED;
+				pp-&gt;status = ACTOR_FAILED;
 			}
 		} /* It's impossible for the child process to be stopped because its standard io
 		   * is redirected to /dev/null and it doesn't have a control terminal. So we 
 		   * don't test WIFSTOPPED. */
 
-		notify_client(pp->client_pipe , req_status);
+		notify_client(pp-&gt;client_pipe , req_status);
 		/* pp will be freed in db thread after the db task is finished. */
-		pp->destroy_after_use = 1;
+		pp-&gt;destroy_after_use = 1;
 		run_task(db_update_actor_status , 
 				 pp ,
 				 NULL ,
@@ -1388,15 +1388,15 @@ syslog(LOG_ERR ,  "In signal thread: a terminated program has released %d cpu(s)
 	/* Now we have some cpus released. See if we can run some pending progs. */
 	while (1) {
 		/* Remove a prog from the head of the pending prog list. */
-		pthread_mutex_lock(&pending_prog_lock);
-		if(list_empty(&pending_prog_list)) {
+		pthread_mutex_lock(&amp;pending_prog_lock);
+		if(list_empty(&amp;pending_prog_list)) {
 			/* No pending progs. Do nothing. */
-			pthread_mutex_unlock(&pending_prog_lock);
+			pthread_mutex_unlock(&amp;pending_prog_lock);
 			return;
 		}
 		pp = list_entry(pending_prog_list.next , prog , lh);
 		list_del(pending_prog_list.next);
-		pthread_mutex_unlock(&pending_prog_lock);
+		pthread_mutex_unlock(&amp;pending_prog_lock);
 
 		/* 
 		 * Try to run the pending prog with ssh and loop again if succeed (nonzero return from 
@@ -1411,7 +1411,7 @@ syslog(LOG_ERR ,  "In signal thread: a terminated program has released %d cpu(s)
 syslog(LOG_ERR , 
 	   "In signal thread: a pending prog is running now, " \
 	   "it uses %d cpu(s) to run and now the system have %d cpu(s) available" , 
-		pp->ncpu , 
+		pp-&gt;ncpu , 
 		num_available_cpus);
 #endif
 
@@ -1435,24 +1435,24 @@ run_task(void(*fn)(void* , void**) ,
 		exit_nicely(1);
 	}
 
-	task->finished = 0;
-	task->fn = fn;
-	task->param = param;
-	task->result = result;
-	task->must_run = must_run;
-	task->sync = sync;
+	task-&gt;finished = 0;
+	task-&gt;fn = fn;
+	task-&gt;param = param;
+	task-&gt;result = result;
+	task-&gt;must_run = must_run;
+	task-&gt;sync = sync;
 
 	/* Enqueue the newly created task. */
-	pthread_mutex_lock(&db_task_lock);
-	list_add_tail(&task->lh , &db_task_list);
-	pthread_mutex_unlock(&db_task_lock);
+	pthread_mutex_lock(&amp;db_task_lock);
+	list_add_tail(&amp;task-&gt;lh , &amp;db_task_list);
+	pthread_mutex_unlock(&amp;db_task_lock);
 
 	/* 
 	 * Tell the db thread to run this task. It suffices to call pthread_cond_signal 
 	 * here (pthread_cond_broadcast not needed) because only the db thread is waiting 
 	 * for this signal. 
 	 */
-	pthread_cond_signal(&db_task_ready);
+	pthread_cond_signal(&amp;db_task_ready);
 
 	/* 
 	 * Don't wait for the task to finish if sync isn't set. Memory allocated for 
@@ -1465,10 +1465,10 @@ run_task(void(*fn)(void* , void**) ,
 	 * for results of all tasks, it is possible that when we are waked up we 
 	 * find the task isn't finished.
 	 */
-	pthread_mutex_lock(&db_result_lock);
-	while(task->finished == 0)
-		pthread_cond_wait(&db_result_ready , &db_result_lock);
-	pthread_mutex_unlock(&db_result_lock);
+	pthread_mutex_lock(&amp;db_result_lock);
+	while(task-&gt;finished == 0)
+		pthread_cond_wait(&amp;db_result_ready , &amp;db_result_lock);
+	pthread_mutex_unlock(&amp;db_result_lock);
 
 	/* 
 	 * We don't need to remove this task from the list, it has already been 
@@ -1511,9 +1511,9 @@ db_thr_fn(void *arg)
 syslog(LOG_ERR , "In db thread: start waiting for new db task");
 #endif
 		/* Block waiting for tasks, but only when we are not required to exit. */
-		pthread_mutex_lock(&db_task_lock);
-		while(list_empty(&db_task_list) && !exit_flag)
-			pthread_cond_wait(&db_task_ready , &db_task_lock);
+		pthread_mutex_lock(&amp;db_task_lock);
+		while(list_empty(&amp;db_task_list) &amp;&amp; !exit_flag)
+			pthread_cond_wait(&amp;db_task_ready , &amp;db_task_lock);
 
 #ifdef DEBUG
 syslog(LOG_ERR , exit_flag ? 
@@ -1526,19 +1526,19 @@ syslog(LOG_ERR , exit_flag ?
 		 * release db_task_lock and exit.
 		 */
 		if(exit_flag) {
-			pthread_mutex_unlock(&db_task_lock);
+			pthread_mutex_unlock(&amp;db_task_lock);
 			pthread_exit((void*)0);
 		}
 
 		db_task *task = list_entry(db_task_list.next , db_task , lh);
 		list_del(db_task_list.next);	
-		pthread_mutex_unlock(&db_task_lock);
+		pthread_mutex_unlock(&amp;db_task_lock);
 
 		/* 
 		 * Run this task. The db task lock has been released at this point 
 		 * so other threads are free to put new tasks on the list. 
 		 */
-		(*task->fn)(task->param , task->result);
+		(*task-&gt;fn)(task-&gt;param , task-&gt;result);
 
 		/* 
 		 * Announce that a task has been finished, if this task's sync flag
@@ -1552,11 +1552,11 @@ syslog(LOG_ERR , exit_flag ?
 		 * pthread_cond_broadcast, all threads are waked up, and if a thread
 		 * finds that its task is not finished, it just sleeps again.
 		 */
-		if(task->sync) {
-			pthread_mutex_lock(&db_result_lock);
-			task->finished = 1;
-			pthread_mutex_unlock(&db_result_lock);
-			pthread_cond_broadcast(&db_result_ready);
+		if(task-&gt;sync) {
+			pthread_mutex_lock(&amp;db_result_lock);
+			task-&gt;finished = 1;
+			pthread_mutex_unlock(&amp;db_result_lock);
+			pthread_cond_broadcast(&amp;db_result_ready);
 
 #ifdef DEBUG
 syslog(LOG_ERR , "In db thread: a task is finished, now signaling all waiting threads");
@@ -1569,4 +1569,4 @@ syslog(LOG_ERR , "In db thread: a task is finished, now signaling all waiting th
 		}
 	}
 }
-
+</pre>

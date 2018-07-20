@@ -1,5 +1,5 @@
 
- 
+<pre class="brush: java"> 
 /**
  * InternalServerFault.java
  *
@@ -34,4 +34,4 @@ public class InternalServerFault extends java.lang.Exception{
     }
 }
 
-
+</pre>

@@ -1,5 +1,5 @@
 
- 
+<pre class="brush: java"> 
 /**
  * WorkflowValidationFault.java
  *
@@ -34,4 +34,4 @@ public class WorkflowValidationFault extends java.lang.Exception{
     }
 }
 
-
+</pre>

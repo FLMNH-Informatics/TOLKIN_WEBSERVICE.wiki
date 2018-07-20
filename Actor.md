@@ -1,5 +1,5 @@
 
-package edu.ufl.flmnh.db;
+<pre class="brush: java">package edu.ufl.flmnh.db;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -112,7 +112,7 @@ public class Actor implements Serializable {
 
 	/*
 	 * CAUTION: This inner class MUST be declared static. See this thread:
-	 * https://forum.hibernate.org/viewtopic.php?f=1&t=971994&start=0
+	 * https://forum.hibernate.org/viewtopic.php?f=1&amp;t=971994&amp;start=0
 	 */
 	@Embeddable
 	public static class ActorPK implements Serializable {
@@ -152,7 +152,7 @@ public class Actor implements Serializable {
 
 	}
 
-	//Getters&Setters
+	//Getters&amp;Setters
 	//@EmbeddedId
 	public ActorPK getPrimaryKey() { return primaryKey; }
 	public void setPrimaryKey(ActorPK pk) { this.primaryKey = pk; }
@@ -209,4 +209,4 @@ public class Actor implements Serializable {
     }
 
 }
-
+</pre>

@@ -1,5 +1,5 @@
 
- 
+<pre class="brush: java"> 
 /**
  * ParseFault.java
  *
@@ -38,4 +38,4 @@ public class ParseFault extends java.lang.Exception{
     }
 }
 
-
+</pre>

@@ -1,5 +1,5 @@
 
- 
+<pre class="brush: java"> 
 /**
  * InvalidStatusFault.java
  *
@@ -34,4 +34,4 @@ public class InvalidStatusFault extends java.lang.Exception{
     }
 }
 
-
+</pre>

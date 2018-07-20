@@ -1,5 +1,5 @@
 
-#XML Schema files of abstract workflow and service description.
+<pre class="brush: plain">#XML Schema files of abstract workflow and service description.
 schemaLocation=/path/to/where/schema/files/are/stored
 
 #URL of the backend high performance computer.
@@ -20,4 +20,4 @@ keplerWorkflowDir=/path/to/directory/where/workflows/are/stored
 
 #Local directory where all input files are temporarily buffered.
 rootInputDir=/path/to/directory/where/input/is/saved
-
+</pre>

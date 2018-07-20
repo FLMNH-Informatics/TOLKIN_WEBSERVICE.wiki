@@ -1,5 +1,5 @@
 
-#!/bin/bash
+<pre class="brush: bash">#!/bin/bash
 
 #We should use makefile later and only keep other parts.
 CLI_FILE="wfcli2.c"
@@ -31,7 +31,7 @@ then
 fi
 
 #Test if pg_config exists.
-if pg_config &> /dev/null
+if pg_config &amp;&gt; /dev/null
 then 
 	PG_INCLUDE_DIR=`pg_config --includedir`
 	PG_LIBRARY_DIR=`pg_config --libdir`
@@ -67,4 +67,4 @@ else
 	echo "Compiling failed."
 	exit 1
 fi
-
+</pre>
