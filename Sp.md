@@ -8,7 +8,7 @@
         &lt;sp:type name="fasta"/&gt;
         &lt;sp:type name="genbank"/&gt;
         &lt;sp:type name="phylip"/&gt;
-        &lt;sp:type name="html"/&gt;
+        &lt;sp:type name="/&gt;
     &lt;/sp:types&gt;
     &lt;sp:type-translation from="fasta" to="phylip"/&gt;
     &lt;sp:program name="muscle" group="multi-alignment"&gt;
@@ -19,7 +19,7 @@
         &lt;sp:parameter name="fastMode" optional="true" default="false" xsi:type="BooleanParameter"/&gt;
         &lt;sp:output name="alignResult" type="fasta"&gt;
             &lt;sp:comment&gt;aligned sequence&lt;/sp:comment&gt;
-            &lt;sp:alternative-type name="html"/&gt;
+            &lt;sp:alternative-type name="/&gt;
             &lt;sp:alternative-type name="phylip"/&gt;
         &lt;/sp:output&gt;
     &lt;/sp:program&gt;

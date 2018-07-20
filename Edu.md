@@ -1,3 +1,3 @@
 
-<p><a class="wikilink" href="Ufl.html">ufl</a>
+<p><a class="wikilink" href="Ufl">ufl</a>
 </p>

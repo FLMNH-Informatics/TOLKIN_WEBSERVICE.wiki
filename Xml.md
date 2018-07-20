@@ -1,19 +1,19 @@
 
-<p><a class="wikilink" href="AbstractWorkflowService.html">AbstractWorkflowService.wsdl</a>
+<p><a class="wikilink" href="AbstractWorkflowService">AbstractWorkflowService.wsdl</a>
 </p>
-<p class="vspace"><a class="wikilink" href="AwfAwf.html">awf_awf.xsd</a>
+<p class="vspace"><a class="wikilink" href="AwfAwf">awf_awf.xsd</a>
 </p>
-<p class="vspace"><a class="wikilink" href="AwfExceptions.html">awf_exceptions.xsd</a>
+<p class="vspace"><a class="wikilink" href="AwfExceptions">awf_exceptions.xsd</a>
 </p>
-<p class="vspace"><a class="wikilink" href="../AwfMessages/Xsd.html">awf_messages.xsd</a>
+<p class="vspace"><a class="wikilink" href="../AwfMessages/Xsd">awf_messages.xsd</a>
 </p>
-<p class="vspace"><a class="wikilink" href="AwfSample.html">awf_sample.xml</a>
+<p class="vspace"><a class="wikilink" href="AwfSample">awf_sample.xml</a>
 </p>
-<p class="vspace"><a class="wikilink" href="AwfSp.html">awf_sp.xsd</a>
+<p class="vspace"><a class="wikilink" href="AwfSp">awf_sp.xsd</a>
 </p>
-<p class="vspace"><a class="wikilink" href="AwfTypes.html">awf_types.xsd</a>
+<p class="vspace"><a class="wikilink" href="AwfTypes">awf_types.xsd</a>
 </p>
-<p class="vspace"><a class="wikilink" href="Services.html">services.xml</a>
+<p class="vspace"><a class="wikilink" href="Services">services.xml</a>
 </p>
-<p class="vspace"><a class="wikilink" href="Sp.html">sp.xml</a>
+<p class="vspace"><a class="wikilink" href="Sp">sp.xml</a>
 </p>

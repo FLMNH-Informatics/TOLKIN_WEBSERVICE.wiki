@@ -36,7 +36,7 @@ final class MuscleShellBuilder extends ShellBuilder {
 	 *     
 	 *     &lt;output name="alignOutput" type="fasta"&gt;
 	 *     	   &lt;alternative-type name="clw"/&gt;
-	 *     	   &lt;alternative-type name="html"/&gt;
+	 *     	   &lt;alternative-type name="/&gt;
 	 *         &lt;alternative-type name="phylip-sequential"/&gt;
 	 *         &lt;alternative-type name="phylip-interleaved"/&gt;
 	 *         &lt;alternative-type name="msf"/&gt;
@@ -101,8 +101,8 @@ final class MuscleShellBuilder extends ShellBuilder {
 		}
 		if(alignOutputType.equals("fasta"))
 			builder.append(" -out ");
-		else if(alignOutputType.equals("html"))
-			builder.append(" -htmlout ");
+		else if(alignOutputType.equals("))
+			builder.append(" out ");
 		else if(alignOutputType.equals("clw"))
 			builder.append(" -clwout ");
 		else if(alignOutputType.equals("phylip-interleaved"))

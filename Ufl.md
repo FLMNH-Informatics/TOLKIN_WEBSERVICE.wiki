@@ -1,3 +1,3 @@
 
-<p><a class="wikilink" href="Flmnh.html">flmnh</a>
+<p><a class="wikilink" href="Flmnh">flmnh</a>
 </p>
