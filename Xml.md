@@ -1,96 +1,19 @@
-<div id="wikilogo">[![PmWiki](../../../../pub/skins/headerlogo.jpg)](../../index.php.html)</div>
 
-<div id="wikihead">
+AbstractWorkflowService.wsdl
 
-<form action="../../index.php.html"><span class="headnav">[Recent Changes](RecentChanges.html) -</span> <input type="hidden" name="n" value="Main.Xml"> <input type="hidden" name="action" value="search"> [Search](../Site/Search.html): <input type="text" name="q" value="" class="inputbox searchbox"> <input type="submit" class="inputbutton searchbutton" value="Go"></form>
+awf_awf.xsd
 
-</div>
+awf_exceptions.xsd
 
-<table id="wikimid" width="100%" cellspacing="0" cellpadding="0">
+awf_messages.xsd
 
-<tbody>
+awf_sample.xml
 
-<tr>
+awf_sp.xsd
 
-<td id="wikileft" valign="top">
+awf_types.xsd
 
-*   [HomePage](../Main.1.html)
-*   [WikiSandbox](WikiSandbox.html)
+services.xml
 
-[PmWiki](../PmWiki.1.html)
+sp.xml
 
-*   [Initial Setup Tasks](../PmWiki/InitialSetupTasks.html)
-*   [Basic Editing](../PmWiki/BasicEditing.html)
-*   [Documentation Index](../PmWiki/DocumentationIndex.html)
-*   [PmWiki FAQ](../PmWiki/FAQ.html)
-*   [PmWikiPhilosophy](../PmWiki/PmWikiPhilosophy.html)
-*   [Release Notes](../PmWiki/ReleaseNotes.html)
-*   [ChangeLog](../PmWiki/ChangeLog.html)
-
-Administration
-
-*   [Access Instructions](../Help/Access.html)
-*   [Account Management](../SiteAdmin/AuthUser%3Faction=edit.html)
-*   [Adding images](../Help/AddImage.html)
-*   [Optional Changes](../Help/Changes.html)
-
-<span style="font-size:83%">[edit SideBar](../Site/SideBar%3Faction=edit.html)</span>
-
-</td>
-
-<td id="wikibody" valign="top">
-
-<div id="wikicmds">
-
-*   [View](Xml.html)
-*   [Edit](Xml%3Faction=edit.html)
-*   [History](Xml%3Faction=diff.html)
-*   [Print](Xml%3Faction=print.html)
-
-</div>
-
-<div id="wikititle">
-
-<div class="pagegroup">[Main](../Main.1.html) /</div>
-
-# Xml
-
-</div>
-
-<div id="wikitext">
-
-[AbstractWorkflowService.wsdl](AbstractWorkflowService.html)
-
-[awf_awf.xsd](AwfAwf.html)
-
-[awf_exceptions.xsd](AwfExceptions.html)
-
-[awf_messages.xsd](../AwfMessages/Xsd.html)
-
-[awf_sample.xml](AwfSample.html)
-
-[awf_sp.xsd](AwfSp.html)
-
-[awf_types.xsd](AwfTypes.html)
-
-[services.xml](Services.html)
-
-[sp.xml](Sp.html)
-
-</div>
-
-</td>
-
-</tr>
-
-</tbody>
-
-</table>
-
-<div id="wikifoot">
-
-<div class="footnav">[Edit](Xml%3Faction=edit.html) - [History](Xml%3Faction=diff.html) - [Print](Xml%3Faction=print.html) - [Recent Changes](RecentChanges.html) - [Search](../Site/Search.html)</div>
-
-<div class="lastmod">Page last modified on April 27, 2010, at 04:31 PM</div>
-
-</div>

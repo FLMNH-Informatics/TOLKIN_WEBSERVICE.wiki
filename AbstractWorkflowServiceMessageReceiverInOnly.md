@@ -1,65 +1,5 @@
-<div id="wikilogo">[![PmWiki](../../../../pub/skins/headerlogo.jpg)](../../index.php.html)</div>
 
-<div id="wikihead">
-
-<form action="../../index.php.html"><span class="headnav">[Recent Changes](RecentChanges.html) -</span> <input type="hidden" name="n" value="Main.AbstractWorkflowServiceMessageReceiverInOnly"> <input type="hidden" name="action" value="search"> [Search](../Site/Search.html): <input type="text" name="q" value="" class="inputbox searchbox"> <input type="submit" class="inputbutton searchbutton" value="Go"></form>
-
-</div>
-
-<table id="wikimid" width="100%" cellspacing="0" cellpadding="0">
-
-<tbody>
-
-<tr>
-
-<td id="wikileft" valign="top">
-
-*   [HomePage](../Main.1.html)
-*   [WikiSandbox](WikiSandbox.html)
-
-[PmWiki](../PmWiki.1.html)
-
-*   [Initial Setup Tasks](../PmWiki/InitialSetupTasks.html)
-*   [Basic Editing](../PmWiki/BasicEditing.html)
-*   [Documentation Index](../PmWiki/DocumentationIndex.html)
-*   [PmWiki FAQ](../PmWiki/FAQ.html)
-*   [PmWikiPhilosophy](../PmWiki/PmWikiPhilosophy.html)
-*   [Release Notes](../PmWiki/ReleaseNotes.html)
-*   [ChangeLog](../PmWiki/ChangeLog.html)
-
-Administration
-
-*   [Access Instructions](../Help/Access.html)
-*   [Account Management](../SiteAdmin/AuthUser%3Faction=edit.html)
-*   [Adding images](../Help/AddImage.html)
-*   [Optional Changes](../Help/Changes.html)
-
-<span style="font-size:83%">[edit SideBar](../Site/SideBar%3Faction=edit.html)</span>
-
-</td>
-
-<td id="wikibody" valign="top">
-
-<div id="wikicmds">
-
-*   [View](AbstractWorkflowServiceMessageReceiverInOnly.html)
-*   [Edit](AbstractWorkflowServiceMessageReceiverInOnly%3Faction=edit.html)
-*   [History](AbstractWorkflowServiceMessageReceiverInOnly%3Faction=diff.html)
-*   [Print](AbstractWorkflowServiceMessageReceiverInOnly%3Faction=print.html)
-
-</div>
-
-<div id="wikititle">
-
-<div class="pagegroup">[Main](../Main.1.html) /</div>
-
-# AbstractWorkflowServiceMessageReceiverInOnly
-
-</div>
-
-<div id="wikitext">
-
-<pre class="brush: java">/**
+/**
  * AbstractWorkflowServiceMessageReceiverInOnly.java
  *
  * This file was auto-generated from WSDL
@@ -92,6 +32,7 @@ Administration
         java.lang.String methodName;
         if((op.getName() != null) && ((methodName = org.apache.axis2.util.JavaUtils.xmlNameToJava(op.getName().getLocalPart())) != null)){
 
+
             if("logout".equals(methodName)){
 
             org.apache.axiom.om.OMElement wrappedParam = (org.apache.axiom.om.OMElement)fromOM(
@@ -123,11 +64,14 @@ Administration
                   throw new java.lang.RuntimeException("method not found");
                 }
 
+
         }
         } catch (java.lang.Exception e) {
         throw org.apache.axis2.AxisFault.makeFault(e);
         }
         }
+
+
 
         //
         private  org.apache.axiom.om.OMElement fromOM(
@@ -156,6 +100,10 @@ Administration
         return factory.getDefaultEnvelope();
         }
 
+
+
+
+
         /**
         *  A utility method that copies the namepaces from the SOAPEnvelope
         */
@@ -169,23 +117,7 @@ Administration
         return returnMap;
         }
 
+
+
         }//end of class
-</pre>
 
-</div>
-
-</td>
-
-</tr>
-
-</tbody>
-
-</table>
-
-<div id="wikifoot">
-
-<div class="footnav">[Edit](AbstractWorkflowServiceMessageReceiverInOnly%3Faction=edit.html) - [History](AbstractWorkflowServiceMessageReceiverInOnly%3Faction=diff.html) - [Print](AbstractWorkflowServiceMessageReceiverInOnly%3Faction=print.html) - [Recent Changes](RecentChanges.html) - [Search](../Site/Search.html)</div>
-
-<div class="lastmod">Page last modified on April 27, 2010, at 04:20 PM</div>
-
-</div>

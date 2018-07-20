@@ -1,65 +1,5 @@
-<div id="wikilogo">[![PmWiki](../../../../pub/skins/headerlogo.jpg)](../../index.php.html)</div>
 
-<div id="wikihead">
-
-<form action="../../index.php.html"><span class="headnav">[Recent Changes](RecentChanges.html) -</span> <input type="hidden" name="n" value="Main.Wfmgd2"> <input type="hidden" name="action" value="search"> [Search](../Site/Search.html): <input type="text" name="q" value="" class="inputbox searchbox"> <input type="submit" class="inputbutton searchbutton" value="Go"></form>
-
-</div>
-
-<table id="wikimid" width="100%" cellspacing="0" cellpadding="0">
-
-<tbody>
-
-<tr>
-
-<td id="wikileft" valign="top">
-
-*   [HomePage](../Main.1.html)
-*   [WikiSandbox](WikiSandbox.html)
-
-[PmWiki](../PmWiki.1.html)
-
-*   [Initial Setup Tasks](../PmWiki/InitialSetupTasks.html)
-*   [Basic Editing](../PmWiki/BasicEditing.html)
-*   [Documentation Index](../PmWiki/DocumentationIndex.html)
-*   [PmWiki FAQ](../PmWiki/FAQ.html)
-*   [PmWikiPhilosophy](../PmWiki/PmWikiPhilosophy.html)
-*   [Release Notes](../PmWiki/ReleaseNotes.html)
-*   [ChangeLog](../PmWiki/ChangeLog.html)
-
-Administration
-
-*   [Access Instructions](../Help/Access.html)
-*   [Account Management](../SiteAdmin/AuthUser%3Faction=edit.html)
-*   [Adding images](../Help/AddImage.html)
-*   [Optional Changes](../Help/Changes.html)
-
-<span style="font-size:83%">[edit SideBar](../Site/SideBar%3Faction=edit.html)</span>
-
-</td>
-
-<td id="wikibody" valign="top">
-
-<div id="wikicmds">
-
-*   [View](Wfmgd2.html)
-*   [Edit](Wfmgd2%3Faction=edit.html)
-*   [History](Wfmgd2%3Faction=diff.html)
-*   [Print](Wfmgd2%3Faction=print.html)
-
-</div>
-
-<div id="wikititle">
-
-<div class="pagegroup">[Main](../Main.1.html) /</div>
-
-# Wfmgd2
-
-</div>
-
-<div id="wikitext">
-
-<pre class="brush: plain">/*
+/*
  * Name: wfmgd2.c
  * Version: 0.1
  * Author: Haijun Zhu
@@ -529,16 +469,16 @@ prog_destroy(prog *pp)
 
 /*
  * Process the incoming message. There are three possibilities:
- * 1\. A normal message, which means a client wants to start running a program. In this case, 
+ * 1. A normal message, which means a client wants to start running a program. In this case, 
  *    we record the exclusive named pipe that is used to communicate with the client, run the 
  *    program by ssh only if the correspondent actor can be found and is in the status of 
  *    not-started.
- * 2\. An abnormal message, which means a client will exit soon and it is no longer interested 
+ * 2. An abnormal message, which means a client will exit soon and it is no longer interested 
  *	  in running its already submitted program. Such message contains only an exclusive named 
  *    pipe. In this case, we first make sure this client exists and if it doesn't we just 
  *    ignore this message. In the affirmative case, we stop the program, delete the correspondent 
  *    prog structure from memory, and update the correspondent actor's status to stopped.
- * 3\. A message started with "exit". This should come from another thread which tries 
+ * 3. A message started with "exit". This should come from another thread which tries 
  *    to exit the whole program. If a malicious user sends us such a message, the program won't 
  *    exit because the exit_flag must be set to respond to this message.
  */
@@ -766,11 +706,11 @@ syslog(LOG_ERR ,
 		 * security. Therefore, setting WORKING_DIR when calling execle ssh doesn't work 
 		 * because ssh doens't do sh-like string substitution. We have several ways 
 		 * to address this problem.
-		 * 1\. There is an option SendEnv that sets environment variables on the SSH
+		 * 1. There is an option SendEnv that sets environment variables on the SSH
 		 *    server. I haven't tested it yet. It is worth trying. 
-		 * 2\. Substitute each $WORKING_DIR in cmd by hand, then exec ssh with cmd as
+		 * 2. Substitute each $WORKING_DIR in cmd by hand, then exec ssh with cmd as
 		 *    the command parameter.
-		 * 3\. Set the WORKING_DIR environment variable, then call exec sh -c ssh. That 
+		 * 3. Set the WORKING_DIR environment variable, then call exec sh -c ssh. That 
 		 *    is, we let our shell run ssh for us. sh will do string substitution 
 		 *    before running ssh, thus the command actually seen by the ssh server has no 
 		 *    reference to any environment variables. This is the solution we are using
@@ -1358,11 +1298,11 @@ syslog(LOG_ERR , "In signal thread: SIGCHLD catched");
  * enough to run them.
  * 
  * We must differentiate among several cases when we get a SIGCHLD: 
- * 1\. The child process failed before or when calling exec. Exit status will be 127 (
+ * 1. The child process failed before or when calling exec. Exit status will be 127 (
  *    I assume the program we are running won't generate this exit status).
- * 2\. The ssh process is prematurely terminated by SIGTERM in response to the 
+ * 2. The ssh process is prematurely terminated by SIGTERM in response to the 
  *    request of the correspondent client.
- * 3\. The program running in the HPC exits, with an exit status of 0 (succeed) 
+ * 3. The program running in the HPC exits, with an exit status of 0 (succeed) 
  *	  or 1 (failed).
  *
  * Note: This is NOT a signal handler, so it doesn't matter to call asynchronous 
@@ -1629,22 +1569,4 @@ syslog(LOG_ERR , "In db thread: a task is finished, now signaling all waiting th
 		}
 	}
 }
-</pre>
 
-</div>
-
-</td>
-
-</tr>
-
-</tbody>
-
-</table>
-
-<div id="wikifoot">
-
-<div class="footnav">[Edit](Wfmgd2%3Faction=edit.html) - [History](Wfmgd2%3Faction=diff.html) - [Print](Wfmgd2%3Faction=print.html) - [Recent Changes](RecentChanges.html) - [Search](../Site/Search.html)</div>
-
-<div class="lastmod">Page last modified on April 27, 2010, at 03:51 PM</div>
-
-</div>
